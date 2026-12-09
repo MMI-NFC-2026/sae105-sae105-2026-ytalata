@@ -244,3 +244,98 @@ a {
   color: var(--couleur-texte-inverse);
   background-color: var(--couleur-texte-defaut);
 }
+
+
+/* ---------- 6. En-tête et menu ---------- */
+
+/* Mobile : le logo sur une ligne, le menu sur la ligne suivante */
+.en-tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--espace-xl);
+  padding: var(--espace-m) var(--espace-xl);
+  background-color: var(--couleur-surface-defaut);
+  border-bottom: var(--bordure-fine) solid var(--couleur-bordure-defaut);
+}
+
+/* Logo : hexagone rouge + nom en « Titre/4 » */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+  font-family: var(--police-titre);
+  font-size: var(--taille-l);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--couleur-texte-defaut);
+  text-decoration: none;
+}
+
+.logo__picto {
+  flex-shrink: 0;
+  color: var(--couleur-accent-defaut);
+}
+
+/* Bouton ☰ : masqué tant que le JavaScript n'est pas écrit (jeudi) */
+.bouton-menu {
+  display: none;
+}
+
+/* Le menu prend toute la largeur, sous le logo */
+.navigation {
+  width: 100%;
+}
+
+.navigation__liste {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--espace-m);
+  padding: 0;
+  list-style: none;
+}
+
+/* Liens du menu : 32px de haut minimum pour viser au doigt */
+.navigation__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  font-size: var(--taille-s);
+  font-weight: 700;
+  color: var(--couleur-texte-defaut);
+  text-decoration: none;
+}
+
+.navigation__lien:hover {
+  color: var(--couleur-accent-defaut);
+}
+
+/* Page en cours : en rouge et soulignée */
+.navigation__lien[aria-current="page"] {
+  color: var(--couleur-accent-defaut);
+  text-decoration: underline;
+  text-decoration-thickness: var(--bordure-epaisse);
+  text-underline-offset: 0.4em;
+}
+
+/* Grand écran (à partir de 768px) : logo et menu sur la même ligne */
+@media (min-width: 48rem) {
+  .en-tete {
+    flex-wrap: nowrap;
+    min-height: 4rem;
+    padding-block: 0;
+  }
+
+  .navigation {
+    width: auto;
+  }
+
+  .navigation__liste {
+    column-gap: var(--espace-xl);
+  }
+
+  .navigation__lien {
+    font-size: var(--taille-m);
+  }
+}
