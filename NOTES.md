@@ -17,8 +17,8 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : 
 - Filtres et recherche de la 404 : de vrais `form method="get"`, qui marchent sans JavaScript.
 - Formulaire de contact : `type="email"` et `type="tel"` (bon clavier sur mobile), `autocomplete`, `required` pour les messages d’erreur du navigateur.
 - Typographie de CONTENU.md conservée : espace insécable avant « : » et dans les guillemets, espace fine insécable avant « ; », « ? » et « € ».
-- Validation : 0 erreur sur les 8 pages. Le validateur strict m’a fait remplacer les espaces du numéro de téléphone par des `&nbsp;`, pour qu’il ne se coupe pas en fin de ligne.
-- Vidéo : je n’ai trouvé aucune vidéo Pexels d’1 min 20 sur une soirée jeux, alors j’ai pris celle de Pavel Danilyuk (25 s) et j’ai changé la légende pour annoncer la vraie durée. Elle n’a pas de son : les sous-titres (`soiree-jeux.vtt`) décrivent donc ce qu’on voit à l’image. Auteur et lien ajoutés dans les mentions légales.
+- Validation : aucune erreur. Le validateur a seulement signalé que le numéro de téléphone pouvait se couper en fin de ligne sur mobile. J’ai remplacé les espaces par des `&nbsp;`, une solution que je ne connaissais pas.
+- Vidéo : je n’ai pas trouvé de vidéo d’1 min 20 sur Pexels, la plupart durent entre 20 et 30 secondes. J’ai choisi celle de Pavel Danilyuk (25 s), qui correspond bien au thème, et j’ai corrigé la légende pour indiquer la vraie durée. Comme elle n’a pas de son, les sous-titres décrivent ce qu’on voit à l’écran.
 - À faire : l’hébergeur dans les mentions légales (quand le site sera en ligne), l’`action` du formulaire de contact (pas de serveur pour l’instant).
 
 ## Le CSS
@@ -36,7 +36,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : 
 - Photos de 1920 px (3,6 Mo au total) exportées en WebP, en 480 et 960 px de large (environ 720 Ko pour les 22 fichiers) ; `srcset` + `sizes` pour que le navigateur choisisse la plus petite utile.
 - `width` et `height` sur chaque image (pas de saut de mise en page), `loading="lazy"` partout sauf la photo d’accroche (`fetchpriority="high"`).
 - Plan d’accès en SVG (1 Ko).
-- Vidéo : 5,9 Mo. J’ai essayé de la réduire en 960×540 mais le fichier devenait plus lourd (13 Mo), donc j’ai gardé l’original. Avec `preload="metadata"`, elle n’est téléchargée que si on lance la lecture.
+- Vidéo : 5,9 Mo, ce qui reste lourd. J’ai essayé de la réduire en 960×540, mais le fichier obtenu était plus gros (13 Mo), donc j’ai gardé l’original. Grâce à `preload="metadata"`, elle n’est téléchargée que si on lance la lecture.
 
 ## Le JavaScript
 
