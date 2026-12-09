@@ -42,5 +42,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : 
 
 ## L’IA
 
-- Maquette Figma (variables, styles, déclinaison des wireframes, 404, carrousel) et HTML des pages réalisés avec l’assistant Claude (Anthropic), connecté à mon compte Figma.
-- À compléter par moi : ce que j’ai vérifié, compris et modifié moi-même.
+- J’ai utilisé l’assistant Claude (Anthropic) comme un outil, surtout pour l’intégration : écrire le HTML des pages à partir de ma maquette et du contenu fourni, valider le code, intégrer la vidéo et ses sous-titres.
+- Je m’en suis aussi servi dans Figma pour créer les variables et les styles, et pour décliner les wireframes, la 404 et le carrousel.
+- Mon rôle : j’ai choisi la vidéo et vérifié le résultat dans le navigateur. J’ai fait simplifier le code pour qu’il corresponde à mon niveau, et je me suis fait expliquer chaque étape pour comprendre ce que je rendais.
+- Ce que j’en retiens : travailler étape par étape avec l’IA, en demandant des explications plutôt que de tout faire générer d’un coup, m’aide à avoir un meilleur rapport à l’IA. Je la vois davantage comme un outil qui m’accompagne que comme quelque chose qui fait le travail à ma place.
