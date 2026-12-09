@@ -59,3 +59,188 @@
   /* Largeur maximale du contenu (écrans larges) */
   --largeur-max: 72rem;   /* 1152px */
 }
+
+
+/* ---------- 2. Base ---------- */
+
+/* La largeur d'un élément inclut sa bordure et sa marge intérieure */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* On enlève les marges par défaut du navigateur */
+body,
+h1, h2, h3, h4,
+p, ul, ol, dl, dd,
+figure, blockquote {
+  margin: 0;
+}
+
+/* Texte courant : style « Texte/Corps » */
+body {
+  font-family: var(--police-texte);
+  font-size: var(--taille-m);
+  line-height: 1.55;
+  color: var(--couleur-texte-defaut);
+  background-color: var(--couleur-surface-defaut);
+}
+
+/* Les titres utilisent la police de titre */
+h1, h2, h3, h4 {
+  font-family: var(--police-titre);
+}
+
+/* Les images ne débordent jamais de leur conteneur */
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Liens : couleur d'accent, soulignés */
+a {
+  color: var(--couleur-accent-defaut);
+  text-underline-offset: 0.15em;
+}
+
+/* Contour visible quand on navigue au clavier */
+:focus-visible {
+  outline: var(--bordure-epaisse) solid var(--couleur-accent-defaut);
+  outline-offset: 3px;
+}
+
+
+/* ---------- 3. Styles de texte (repris de Figma) ---------- */
+
+/* Titre/1 : Newsreader ExtraBold 44px */
+.titre-1 {
+  font-size: var(--taille-3xl);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Titre/2 : Newsreader ExtraBold 36px */
+.titre-2 {
+  font-size: var(--taille-2xl);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+/* Titre/3 : Newsreader SemiBold 28px */
+.titre-3 {
+  font-size: var(--taille-xl);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Titre/4 : Newsreader SemiBold 22px */
+.titre-4 {
+  font-size: var(--taille-l);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Texte/Chapô : Libre Franklin 22px, gris */
+.chapo {
+  font-size: var(--taille-l);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Texte/Étiquette : petites capitales sur fond rose */
+.etiquette {
+  display: inline-block;
+  padding: var(--espace-xs) var(--espace-m);
+  font-size: var(--taille-s);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--couleur-texte-defaut);
+  background-color: var(--couleur-accent-doux);
+  border-radius: var(--rayon-defaut);
+}
+
+
+/* ---------- 4. Accessibilité ---------- */
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Lien « Aller au contenu » : caché, il apparaît au clavier */
+.lien-evitement {
+  position: absolute;
+  top: var(--espace-s);
+  left: var(--espace-s);
+  z-index: 10;
+  padding: var(--espace-s) var(--espace-l);
+  font-weight: 700;
+  color: var(--couleur-texte-inverse);
+  background-color: var(--couleur-accent-defaut);
+  transform: translateY(-200%);
+}
+
+.lien-evitement:focus {
+  transform: translateY(0);
+}
+
+
+/* ---------- 5. Icônes et boutons ---------- */
+
+/* Les icônes SVG prennent la couleur du texte */
+.icone {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Bouton : style « Texte/Bouton » */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-s);
+  padding: var(--espace-m) var(--espace-xl);
+  font-family: inherit; /* un <button> n'hérite pas de la police */
+  font-size: var(--taille-m);
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--rayon-defaut);
+  cursor: pointer;
+}
+
+/* Bouton principal : fond rouge */
+.bouton--principal {
+  color: var(--couleur-texte-inverse);
+  background-color: var(--couleur-accent-defaut);
+}
+
+.bouton--principal:hover {
+  background-color: var(--couleur-texte-defaut);
+}
+
+/* Bouton secondaire : contour noir */
+.bouton--secondaire {
+  color: var(--couleur-texte-defaut);
+  background-color: transparent;
+  border: var(--bordure-epaisse) solid var(--couleur-bordure-forte);
+}
+
+.bouton--secondaire:hover {
+  color: var(--couleur-texte-inverse);
+  background-color: var(--couleur-texte-defaut);
+}
