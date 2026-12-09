@@ -456,3 +456,226 @@ a {
     grid-area: copyright;
   }
 }
+
+
+/* ---------- 8. Sections (page d'accueil) ---------- */
+
+/*
+  Marges sur les côtés : 24px sur mobile.
+  Sur grand écran, la marge grandit pour que le contenu
+  ne dépasse pas --largeur-max et reste centré.
+*/
+.en-tete,
+.pied-de-page,
+.accroche,
+.section {
+  padding-inline: max(var(--espace-xl), (100% - var(--largeur-max)) / 2);
+}
+
+/* Section standard : 64px en haut et en bas, blocs espacés de 24px */
+.section {
+  display: grid;
+  gap: var(--espace-xl);
+  padding-block: var(--espace-3xl);
+}
+
+/* Les paragraphes ne deviennent pas trop longs à lire */
+.section > p {
+  max-width: 40rem;
+}
+
+/* Les boutons ne s'étirent pas sur toute la largeur */
+.section > .bouton,
+.accroche > .bouton {
+  justify-self: start;
+}
+
+/* Variantes de fond */
+.section--alternative {
+  background-color: var(--couleur-surface-alternative);
+}
+
+.section--inverse {
+  color: var(--couleur-texte-inverse);
+  background-color: var(--couleur-surface-inverse);
+}
+
+/* --- Accroche --- */
+.accroche {
+  display: grid;
+  gap: var(--espace-l);
+  padding-top: var(--espace-2xl);
+  padding-bottom: var(--espace-3xl);
+}
+
+.accroche > .etiquette {
+  justify-self: start;
+}
+
+.accroche__image {
+  width: 100%;
+  border-radius: var(--rayon-defaut);
+}
+
+/* --- Cartes de jeux --- */
+.liste-cartes {
+  display: grid;
+  gap: var(--espace-xl);
+  padding: 0;
+  list-style: none;
+}
+
+.carte-jeu {
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--couleur-surface-defaut);
+  border: var(--bordure-fine) solid var(--couleur-bordure-defaut);
+  border-radius: var(--rayon-defaut);
+}
+
+/* Toutes les photos au même format, recadrées sans être déformées */
+.carte-jeu__image {
+  width: 100%;
+  aspect-ratio: 310 / 176;
+  object-fit: cover;
+}
+
+.carte-jeu__contenu {
+  display: grid;
+  gap: var(--espace-s);
+  padding: var(--espace-l) var(--espace-l) var(--espace-xl);
+}
+
+.carte-jeu__contenu > .etiquette {
+  justify-self: start;
+}
+
+/* Titre de carte : style « Titre/4 » */
+.carte-jeu__titre {
+  font-size: var(--taille-l);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.carte-jeu__titre a {
+  color: var(--couleur-texte-defaut);
+  text-decoration: none;
+}
+
+.carte-jeu__titre a:hover {
+  color: var(--couleur-accent-defaut);
+  text-decoration: underline;
+}
+
+/* Joueurs, âge et durée : style « Texte/Petit », gris */
+.carte-jeu__infos {
+  display: grid;
+  gap: var(--espace-s);
+  padding: 0;
+  list-style: none;
+  font-size: var(--taille-s);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
+
+.carte-jeu__infos li {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+}
+
+.carte-jeu__infos .icone {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* --- Étapes numérotées --- */
+.etapes {
+  display: grid;
+  gap: var(--espace-xl);
+  padding: 0;
+  list-style: none;
+  counter-reset: etape; /* compteur qui démarre à 0 */
+}
+
+/* Le chiffre à gauche, le titre et le texte à droite */
+.etapes__item {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  column-gap: var(--espace-l);
+  row-gap: var(--espace-xs);
+  counter-increment: etape; /* +1 à chaque étape */
+}
+
+/* Le chiffre est écrit par le CSS, en « Titre/2 » rouge */
+.etapes__item::before {
+  content: counter(etape);
+  grid-row: span 2;
+  font-family: var(--police-titre);
+  font-size: var(--taille-2xl);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--couleur-accent-defaut);
+}
+
+.etapes__titre {
+  font-size: var(--taille-l);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.etapes__item p {
+  color: var(--couleur-texte-secondaire);
+}
+
+/* --- Témoignage --- */
+.temoignage figure {
+  display: grid;
+  gap: var(--espace-l);
+}
+
+/* Citation : style « Titre/3 » */
+.temoignage blockquote {
+  max-width: 40rem;
+  font-family: var(--police-titre);
+  font-size: var(--taille-xl);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.temoignage figcaption {
+  font-weight: 700;
+  color: var(--couleur-texte-inverse-doux);
+}
+
+/* --- Soirée jeux --- */
+.appel {
+  gap: var(--espace-l);
+}
+
+/* Grand écran : 3 colonnes pour les cartes et les étapes */
+@media (min-width: 48rem) {
+  .liste-cartes,
+  .etapes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Très grand écran : texte de l'accroche à gauche, photo à droite */
+@media (min-width: 64rem) {
+  .accroche {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--espace-3xl);
+    align-content: center;
+  }
+
+  .accroche > * {
+    grid-column: 1;
+  }
+
+  .accroche > .accroche__image {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+  }
+}
