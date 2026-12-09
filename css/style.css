@@ -1,1 +1,61 @@
-/* Feuille de style du Dé Rouge : écrite à l’étape suivante (mercredi après-midi). */
+/* ==========================================================
+   Le Dé Rouge — feuille de style
+   Charte « Éditorial sobre »
+   Les variables reprennent la collection « Charte » de Figma,
+   avec les mêmes noms. 1rem = 16px.
+   ========================================================== */
+
+
+/* ---------- 1. Variables ---------- */
+
+:root {
+  /* Couleurs : surfaces */
+  --couleur-surface-defaut: #f8f6f1;
+  --couleur-surface-alternative: #ece8df;
+  --couleur-surface-inverse: #1c1b19;
+
+  /* Couleurs : texte */
+  --couleur-texte-defaut: #1c1b19;
+  --couleur-texte-secondaire: #57534c;
+  --couleur-texte-inverse: #f8f6f1;
+  --couleur-texte-inverse-doux: #f0dcd6;
+
+  /* Couleurs : accent (le rouge du Dé Rouge) */
+  --couleur-accent-defaut: #8e1b1b;
+  --couleur-accent-doux: #f0dcd6;
+
+  /* Couleurs : bordures */
+  --couleur-bordure-defaut: #d6d0c4;
+  --couleur-bordure-forte: #1c1b19;
+  --couleur-bordure-champ: #57534c;
+  --couleur-bordure-inverse: rgb(248 246 241 / 20%);
+
+  /* Espacements */
+  --espace-xs: 0.25rem;   /*  4px */
+  --espace-s: 0.5rem;     /*  8px */
+  --espace-m: 0.75rem;    /* 12px */
+  --espace-l: 1rem;       /* 16px */
+  --espace-xl: 1.5rem;    /* 24px */
+  --espace-2xl: 2.5rem;   /* 40px */
+  --espace-3xl: 4rem;     /* 64px */
+
+  /* Rayon et épaisseurs de bordure */
+  --rayon-defaut: 2px;
+  --bordure-fine: 1px;
+  --bordure-epaisse: 2px;
+
+  /* Polices */
+  --police-titre: "Newsreader", Georgia, serif;
+  --police-texte: "Libre Franklin", Arial, sans-serif;
+
+  /* Tailles de texte */
+  --taille-s: 0.875rem;   /* 14px */
+  --taille-m: 1.125rem;   /* 18px */
+  --taille-l: 1.375rem;   /* 22px */
+  --taille-xl: 1.75rem;   /* 28px */
+  --taille-2xl: 2.25rem;  /* 36px */
+  --taille-3xl: 2.75rem;  /* 44px */
+
+  /* Largeur maximale du contenu (écrans larges) */
+  --largeur-max: 72rem;   /* 1152px */
+}
