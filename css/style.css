@@ -339,3 +339,120 @@ a {
     font-size: var(--taille-m);
   }
 }
+
+
+/* ---------- 7. Pied de page ---------- */
+
+/* Fond noir, texte clair, blocs empilés tous les 24px */
+.pied-de-page {
+  display: grid;
+  gap: var(--espace-xl);
+  padding: var(--espace-3xl) var(--espace-xl) var(--espace-2xl);
+  color: var(--couleur-texte-inverse);
+  background-color: var(--couleur-surface-inverse);
+}
+
+/* Logo du pied : nom en « Titre/3 », hexagone rose */
+.logo--pied {
+  font-size: var(--taille-xl);
+  line-height: 1.2;
+  color: var(--couleur-texte-inverse);
+}
+
+.logo--pied .logo__picto {
+  color: var(--couleur-texte-inverse-doux);
+}
+
+/* Adresse : le navigateur la met en italique par défaut, on l'enlève */
+.pied-de-page__adresse {
+  display: grid;
+  gap: var(--espace-xs);
+  font-style: normal;
+}
+
+.pied-de-page__statut {
+  font-weight: 700;
+}
+
+/* Courriel et téléphone, avec leur icône */
+.pied-de-page__contact {
+  display: grid;
+  gap: var(--espace-m);
+  margin-top: var(--espace-xl);
+  padding: 0;
+  list-style: none;
+}
+
+.pied-de-page__contact li {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-s);
+}
+
+.pied-de-page__contact .icone {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--couleur-texte-inverse-doux);
+}
+
+/* Tous les liens du pied de page : clairs, soulignés au survol */
+.pied-de-page a {
+  color: var(--couleur-texte-inverse);
+  text-decoration: none;
+}
+
+.pied-de-page a:hover {
+  text-decoration: underline;
+}
+
+/* Liens de navigation, sous une ligne de séparation */
+.pied-de-page__navigation {
+  padding-top: var(--espace-xl);
+  border-top: var(--bordure-fine) solid var(--couleur-bordure-inverse);
+}
+
+.pied-de-page__navigation ul {
+  display: grid;
+  gap: var(--espace-m);
+  padding: 0;
+  list-style: none;
+}
+
+/* Copyright : style « Texte/Petit », rose pâle */
+.pied-de-page__copyright {
+  font-size: var(--taille-s);
+  line-height: 1.45;
+  color: var(--couleur-texte-inverse-doux);
+}
+
+/* Grand écran : adresse à gauche, liens à droite */
+@media (min-width: 48rem) {
+  .pied-de-page {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo      logo"
+      "adresse   navigation"
+      "copyright copyright";
+    column-gap: var(--espace-3xl);
+  }
+
+  .logo--pied {
+    grid-area: logo;
+  }
+
+  .pied-de-page__adresse {
+    grid-area: adresse;
+  }
+
+  .pied-de-page__navigation {
+    grid-area: navigation;
+    padding-top: 0;
+    padding-left: var(--espace-xl);
+    border-top: none;
+    border-left: var(--bordure-fine) solid var(--couleur-bordure-inverse);
+  }
+
+  .pied-de-page__copyright {
+    grid-area: copyright;
+  }
+}
