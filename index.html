@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Le Dé Rouge — ludothèque associative à Audincourt</title>
+    <meta name="description" content="Plus de 800 jeux à emprunter, à essayer sur place et une soirée jeux chaque vendredi : la ludothèque associative Le Dé Rouge, à Audincourt.">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body class="page-accueil">
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <header class="en-tete">
+      <a class="logo" href="index.html" aria-current="page"><svg class="logo__picto" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg><span>Le Dé Rouge</span></a>
+      <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span class="visuellement-cache">Menu</span>
+      </button>
+      <nav class="navigation" aria-label="Navigation principale">
+        <ul id="menu-principal" class="navigation__liste">
+          <li><a class="navigation__lien" href="jeux.html">Les jeux</a></li>
+          <li><a class="navigation__lien" href="la-ludotheque.html">La ludothèque</a></li>
+          <li><a class="navigation__lien" href="contact.html">Contact</a></li>
+          <li><a class="navigation__lien" href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="contenu" class="contenu">
+      <section class="accroche" aria-labelledby="titre-accroche">
+        <p class="etiquette">Ludothèque associative</p>
+        <h1 id="titre-accroche" class="titre-1">Plus de 800 jeux. Une seule règle : jouer ensemble.</h1>
+        <p class="chapo">Empruntez des jeux comme on emprunte des livres, venez jouer sur place ou rejoignez nos soirées du vendredi. Les ludothécaires vous expliquent les règles.</p>
+        <a class="bouton bouton--principal" href="jeux.html">Parcourir les jeux<svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a>
+        <img class="accroche__image" src="img/accroche-960.webp" srcset="img/accroche-480.webp 480w, img/accroche-960.webp 960w" sizes="(min-width: 64rem) 40rem, calc(100vw - 3rem)" width="960" height="540" alt="Des mains déplacent des pions sur un plateau de jeu, autour d’une table." fetchpriority="high">
+      </section>
+
+      <section class="section section--alternative" aria-labelledby="titre-coups-de-coeur">
+        <h2 id="titre-coups-de-coeur" class="titre-2">Les coups de cœur du moment</h2>
+        <p>Choisis par l’équipe, disponibles à l’emprunt. Le prêt dure trois semaines.</p>
+        <ul class="liste-cartes" id="carrousel-coups-de-coeur">
+          <li><article class="carte-jeu">
+            <img class="carte-jeu__image" src="img/item-1-lanterne-960.webp" srcset="img/item-1-lanterne-480.webp 480w, img/item-1-lanterne-960.webp 960w" sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 45vw, calc(100vw - 3rem)" width="960" height="640" alt="Des joueurs penchés sur une grande table couverte de cartes à portraits et de jetons." loading="lazy" decoding="async">
+            <div class="carte-jeu__contenu">
+              <p class="etiquette">Coopératif</p>
+              <h3 class="carte-jeu__titre"><a href="lanterne.html">Lanterne</a></h3>
+              <ul class="carte-jeu__infos">
+                <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>2 à 5 joueurs · dès 8 ans</li>
+                <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée :</span> 45 min</li>
+              </ul>
+            </div>
+          </article></li>
+          <li><article class="carte-jeu">
+            <img class="carte-jeu__image" src="img/item-3-les-petits-batisseurs-960.webp" srcset="img/item-3-les-petits-batisseurs-480.webp 480w, img/item-3-les-petits-batisseurs-960.webp 960w" sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 45vw, calc(100vw - 3rem)" width="960" height="720" alt="Une main pose un cube vert sur une construction en blocs de bois colorés." loading="lazy" decoding="async">
+            <div class="carte-jeu__contenu">
+              <p class="etiquette">Famille</p>
+              <h3 class="carte-jeu__titre">Les Petits Bâtisseurs</h3>
+              <ul class="carte-jeu__infos">
+                <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>2 à 4 joueurs · dès 6 ans</li>
+                <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée :</span> 30 min</li>
+              </ul>
+            </div>
+          </article></li>
+          <li><article class="carte-jeu">
+            <img class="carte-jeu__image" src="img/item-4-archipel-960.webp" srcset="img/item-4-archipel-480.webp 480w, img/item-4-archipel-960.webp 960w" sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 45vw, calc(100vw - 3rem)" width="960" height="548" alt="Un grand plateau en forme de carte, couvert de pions, au milieu des joueurs." loading="lazy" decoding="async">
+            <div class="carte-jeu__contenu">
+              <p class="etiquette">Stratégie</p>
+              <h3 class="carte-jeu__titre"><a href="archipel.html">Archipel</a></h3>
+              <ul class="carte-jeu__infos">
+                <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.13a4 4 0 0 1 0 7.75M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>2 à 4 joueurs · dès 12 ans</li>
+                <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Durée :</span> 1 h 30</li>
+              </ul>
+            </div>
+          </article></li>
+        </ul>
+        <a class="bouton bouton--secondaire" href="jeux.html">Tous les jeux sélectionnés<svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a>
+      </section>
+
+      <section class="section" aria-labelledby="titre-comment">
+        <h2 id="titre-comment" class="titre-2">Emprunter, comment ça marche ?</h2>
+        <ol class="etapes">
+          <li class="etapes__item"><h3 class="etapes__titre">Vous adhérez</h3><p>20 € par an et par famille, quel que soit le nombre de jeux empruntés.</p></li>
+          <li class="etapes__item"><h3 class="etapes__titre">Vous choisissez</h3><p>Trois jeux à la fois, pour trois semaines. On vous explique les règles avant de partir.</p></li>
+          <li class="etapes__item"><h3 class="etapes__titre">Vous rapportez</h3><p>On vérifie ensemble qu’il ne manque aucune pièce. Ça arrive ; ce n’est pas grave.</p></li>
+        </ol>
+      </section>
+
+      <section class="section section--inverse temoignage" aria-label="Témoignage">
+        <figure>
+          <blockquote>
+            <p>« On venait pour emprunter un jeu. Maintenant, on ne rate plus une soirée du vendredi. »</p>
+          </blockquote>
+          <figcaption>Mehdi et Clara, adhérents depuis 2024</figcaption>
+        </figure>
+      </section>
+
+      <section class="section appel" aria-labelledby="titre-soiree">
+        <h2 id="titre-soiree" class="titre-2">Soirée jeux : tous les vendredis</h2>
+        <p>De 19 h à 22 h, la ludothèque ouvre ses tables à tous, adhérents ou non. Entrée libre ; on apporte un gâteau si on veut.</p>
+        <a class="bouton bouton--principal" href="contact.html">Réserver une table<svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a>
+      </section>
+    </main>
+    <footer class="pied-de-page">
+      <p class="logo logo--pied"><svg class="logo__picto" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg><span>Le Dé Rouge</span></p>
+      <address class="pied-de-page__adresse">
+        <p class="pied-de-page__statut">Ludothèque associative</p>
+        <p>7 place des Halles, 25400 Audincourt</p>
+        <p>mercredi 14 h – 19 h · vendredi 17 h – 22 h · samedi 10 h – 18 h</p>
+        <ul class="pied-de-page__contact">
+          <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.99 5.73a2 2 0 0 1-2.01 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span class="visuellement-cache">Courriel :</span> <a href="mailto:bonjour@lederouge.fr">bonjour@lederouge.fr</a></li>
+          <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.83 16.57a1 1 0 0 0 1.21-.3l.36-.47A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.47.35a1 1 0 0 0-.29 1.23 14 14 0 0 0 6.39 6.39"/></svg><span class="visuellement-cache">Téléphone :</span> <a href="tel:+33353010033">03 53 01 00 33</a></li>
+        </ul>
+      </address>
+      <nav class="pied-de-page__navigation" aria-label="Liens du pied de page">
+        <ul>
+          <li><a class="pied-de-page__lien" href="jeux.html">Les jeux</a></li>
+          <li><a class="pied-de-page__lien" href="la-ludotheque.html">La ludothèque</a></li>
+          <li><a class="pied-de-page__lien" href="contact.html">Contact</a></li>
+          <li><a class="pied-de-page__lien" href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+      <p class="pied-de-page__copyright"><small>© 2027 Le Dé Rouge — association loi 1901</small></p>
+    </footer>
+  </body>
+</html>

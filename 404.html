@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page introuvable — Le Dé Rouge</title>
+    <meta name="description" content="Cette page n’existe pas ou plus. Cherchez un jeu ou repartez d’une page du Dé Rouge.">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <header class="en-tete">
+      <a class="logo" href="index.html"><svg class="logo__picto" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg><span>Le Dé Rouge</span></a>
+      <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span class="visuellement-cache">Menu</span>
+      </button>
+      <nav class="navigation" aria-label="Navigation principale">
+        <ul id="menu-principal" class="navigation__liste">
+          <li><a class="navigation__lien" href="jeux.html">Les jeux</a></li>
+          <li><a class="navigation__lien" href="la-ludotheque.html">La ludothèque</a></li>
+          <li><a class="navigation__lien" href="contact.html">Contact</a></li>
+          <li><a class="navigation__lien" href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="contenu" class="contenu">
+      <header class="en-tete-page">
+        <p class="etiquette">Erreur 404</p>
+        <h1 class="titre-1">Cette page a quitté la partie.</h1>
+        <p class="chapo">Le lien est peut-être ancien, ou l’adresse mal saisie. Cherchez un jeu, ou repartez d’une page connue.</p>
+      </header>
+
+      <form class="recherche" role="search" action="jeux.html" method="get">
+        <div class="champ">
+          <label class="champ__label" for="recherche">Rechercher un jeu</label>
+          <input class="champ__saisie" id="recherche" name="q" type="search" placeholder="Nom, type ou âge…">
+        </div>
+        <button class="bouton bouton--principal" type="submit">Rechercher<svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
+      </form>
+
+      <section class="section-fiche" aria-labelledby="titre-repartir">
+        <h2 id="titre-repartir" class="titre-3">Ou repartez d’ici</h2>
+        <ul class="liens-utiles">
+          <li><a class="lien-fleche" href="index.html">Accueil<svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a></li>
+          <li><a class="lien-fleche" href="jeux.html">Les jeux<svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a></li>
+          <li><a class="lien-fleche" href="la-ludotheque.html">La ludothèque<svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a></li>
+          <li><a class="lien-fleche" href="contact.html">Contact<svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a></li>
+        </ul>
+      </section>
+    </main>
+    <footer class="pied-de-page">
+      <p class="logo logo--pied"><svg class="logo__picto" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg><span>Le Dé Rouge</span></p>
+      <address class="pied-de-page__adresse">
+        <p class="pied-de-page__statut">Ludothèque associative</p>
+        <p>7 place des Halles, 25400 Audincourt</p>
+        <p>mercredi 14 h – 19 h · vendredi 17 h – 22 h · samedi 10 h – 18 h</p>
+        <ul class="pied-de-page__contact">
+          <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.99 5.73a2 2 0 0 1-2.01 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span class="visuellement-cache">Courriel :</span> <a href="mailto:bonjour@lederouge.fr">bonjour@lederouge.fr</a></li>
+          <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.83 16.57a1 1 0 0 0 1.21-.3l.36-.47A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.47.35a1 1 0 0 0-.29 1.23 14 14 0 0 0 6.39 6.39"/></svg><span class="visuellement-cache">Téléphone :</span> <a href="tel:+33353010033">03 53 01 00 33</a></li>
+        </ul>
+      </address>
+      <nav class="pied-de-page__navigation" aria-label="Liens du pied de page">
+        <ul>
+          <li><a class="pied-de-page__lien" href="jeux.html">Les jeux</a></li>
+          <li><a class="pied-de-page__lien" href="la-ludotheque.html">La ludothèque</a></li>
+          <li><a class="pied-de-page__lien" href="contact.html">Contact</a></li>
+          <li><a class="pied-de-page__lien" href="mentions-legales.html">Mentions légales</a></li>
+        </ul>
+      </nav>
+      <p class="pied-de-page__copyright"><small>© 2027 Le Dé Rouge — association loi 1901</small></p>
+    </footer>
+  </body>
+</html>
