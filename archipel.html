@@ -32,12 +32,12 @@
         </ul>
       </nav>
     </header>
-    <main id="contenu" class="contenu">
+    <main id="contenu" class="contenu contenu--page">
       <nav class="fil-ariane" aria-label="Fil d’Ariane">
-        <ol>
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="jeux.html">Les jeux</a></li>
-          <li><a href="archipel.html" aria-current="page">Archipel</a></li>
+        <ol class="fil-ariane__liste">
+          <li class="fil-ariane__item"><a class="fil-ariane__lien" href="index.html">Accueil</a></li>
+          <li class="fil-ariane__item"><a class="fil-ariane__lien" href="jeux.html">Les jeux</a></li>
+          <li class="fil-ariane__item"><a class="fil-ariane__lien" href="archipel.html" aria-current="page">Archipel</a></li>
         </ol>
       </nav>
       <article class="fiche">
@@ -48,34 +48,34 @@
         </header>
 
         <figure class="figure">
-          <img src="img/item-4-archipel-960.webp" srcset="img/item-4-archipel-480.webp 480w, img/item-4-archipel-960.webp 960w" sizes="(min-width: 64rem) 40rem, calc(100vw - 3rem)" width="960" height="548" alt="Un grand plateau en forme de carte, couvert de pions, au milieu des joueurs." loading="lazy" decoding="async">
-          <figcaption>La carte d’Archipel : des îles, des routes, et des voisins à convaincre.</figcaption>
+          <img class="figure__image" src="img/item-4-archipel-960.webp" srcset="img/item-4-archipel-480.webp 480w, img/item-4-archipel-960.webp 960w" sizes="(min-width: 64rem) 40rem, calc(100vw - 3rem)" width="960" height="548" alt="Un grand plateau en forme de carte, couvert de pions, au milieu des joueurs." loading="lazy" decoding="async">
+          <figcaption class="figure__legende">La carte d’Archipel : des îles, des routes, et des voisins à convaincre.</figcaption>
         </figure>
 
         <section class="infos" aria-labelledby="titre-infos">
           <h2 id="titre-infos" class="visuellement-cache">Infos pratiques</h2>
-          <dl>
-          <div class="infos__ligne"><dt>Joueurs</dt><dd>2 à 4</dd></div>
-          <div class="infos__ligne"><dt>Âge</dt><dd>dès 12 ans</dd></div>
-          <div class="infos__ligne"><dt>Durée</dt><dd>1 h 30</dd></div>
-          <div class="infos__ligne"><dt>Type</dt><dd>stratégie</dd></div>
-          <div class="infos__ligne"><dt>Disponibilité</dt><dd>1 exemplaire, disponible</dd></div>
+          <dl class="infos__liste">
+          <div class="infos__ligne"><dt class="infos__terme">Joueurs</dt><dd class="infos__valeur">2 à 4</dd></div>
+          <div class="infos__ligne"><dt class="infos__terme">Âge</dt><dd class="infos__valeur">dès 12 ans</dd></div>
+          <div class="infos__ligne"><dt class="infos__terme">Durée</dt><dd class="infos__valeur">1 h 30</dd></div>
+          <div class="infos__ligne"><dt class="infos__terme">Type</dt><dd class="infos__valeur">stratégie</dd></div>
+          <div class="infos__ligne"><dt class="infos__terme">Disponibilité</dt><dd class="infos__valeur">1 exemplaire, disponible</dd></div>
           </dl>
         </section>
 
-        <a class="bouton bouton--principal" href="contact.html">Réserver ce jeu<svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a>
+        <a class="bouton bouton--principal fiche__bouton" href="contact.html">Réserver ce jeu<svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a>
 
         <section class="section-fiche" aria-labelledby="titre-pourquoi">
           <h2 id="titre-pourquoi" class="titre-2">Pourquoi on l’aime</h2>
           <ul class="liste-coches">
-          <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>La carte change à chaque partie</li>
-          <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>La négociation compte autant que le calcul</li>
-          <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Une variante à deux joueurs très réussie</li>
-          <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Un matériel magnifique, tout en bois</li>
+          <li class="liste-coches__item"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>La carte change à chaque partie</li>
+          <li class="liste-coches__item"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>La négociation compte autant que le calcul</li>
+          <li class="liste-coches__item"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Une variante à deux joueurs très réussie</li>
+          <li class="liste-coches__item"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Un matériel magnifique, tout en bois</li>
           </ul>
         </section>
 
-        <section class="section-fiche" aria-labelledby="titre-conseil">
+        <section class="section-fiche section-fiche--conseil" aria-labelledby="titre-conseil">
           <h2 id="titre-conseil" class="titre-3">Le conseil de la ludothécaire</h2>
           <p>Pour une première partie, venez un vendredi soir : un bénévole vous l’explique en jouant.</p>
         </section>
@@ -83,15 +83,15 @@
         <section class="section-fiche" aria-labelledby="titre-images">
           <h2 id="titre-images" class="titre-2">En images</h2>
           <ul class="galerie">
-          <li><img src="img/fiche-2-galerie-1-960.webp" srcset="img/fiche-2-galerie-1-480.webp 480w, img/fiche-2-galerie-1-960.webp 960w" sizes="(min-width: 64rem) 20rem, calc(50vw - 2rem)" width="960" height="640" alt="Un gobelet couché, des dés et des jetons sur un plateau de jeu." loading="lazy" decoding="async"></li>
-          <li><img src="img/fiche-2-galerie-2-960.webp" srcset="img/fiche-2-galerie-2-480.webp 480w, img/fiche-2-galerie-2-960.webp 960w" sizes="(min-width: 64rem) 20rem, calc(50vw - 2rem)" width="960" height="638" alt="Un enfant retire avec précaution un bloc d’une tour en bois." loading="lazy" decoding="async"></li>
+          <li class="galerie__item"><img class="galerie__image" src="img/fiche-2-galerie-1-960.webp" srcset="img/fiche-2-galerie-1-480.webp 480w, img/fiche-2-galerie-1-960.webp 960w" sizes="(min-width: 64rem) 20rem, calc(50vw - 2rem)" width="960" height="640" alt="Un gobelet couché, des dés et des jetons sur un plateau de jeu." loading="lazy" decoding="async"></li>
+          <li class="galerie__item"><img class="galerie__image" src="img/fiche-2-galerie-2-960.webp" srcset="img/fiche-2-galerie-2-480.webp 480w, img/fiche-2-galerie-2-960.webp 960w" sizes="(min-width: 64rem) 20rem, calc(50vw - 2rem)" width="960" height="638" alt="Un enfant retire avec précaution un bloc d’une tour en bois." loading="lazy" decoding="async"></li>
           </ul>
         </section>
       </article>
 
       <section class="section-fiche autre-jeu" aria-labelledby="titre-autre">
         <h2 id="titre-autre" class="titre-2">Un autre jeu ?</h2>
-        <article class="carte-jeu">
+        <article class="carte-jeu autre-jeu__carte">
             <img class="carte-jeu__image" src="img/item-1-lanterne-960.webp" srcset="img/item-1-lanterne-480.webp 480w, img/item-1-lanterne-960.webp 960w" sizes="(min-width: 64rem) 20rem, (min-width: 40rem) 45vw, calc(100vw - 3rem)" width="960" height="640" alt="Des joueurs penchés sur une grande table couverte de cartes à portraits et de jetons." loading="lazy" decoding="async">
             <div class="carte-jeu__contenu">
               <p class="etiquette">Coopératif</p>

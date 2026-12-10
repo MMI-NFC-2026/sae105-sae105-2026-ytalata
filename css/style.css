@@ -171,8 +171,10 @@ a {
 }
 
 /* Texte/Étiquette : petites capitales sur fond rose */
+/* Étiquette : garde sa largeur, même dans un bloc en flex (align-self) */
 .etiquette {
   display: inline-block;
+  align-self: flex-start;
   padding: var(--espace-xs) var(--espace-m);
   font-size: var(--taille-s);
   font-weight: 700;
@@ -647,9 +649,6 @@ html:has(.navigation:popover-open) {
   gap: var(--espace-l);
 }
 
-.accroche__texte > .etiquette {
-  align-self: flex-start;
-}
 
 .accroche__image {
   width: 100%;
@@ -687,9 +686,6 @@ html:has(.navigation:popover-open) {
   padding: var(--espace-l) var(--espace-l) var(--espace-xl);
 }
 
-.carte-jeu__contenu > .etiquette {
-  align-self: flex-start;
-}
 
 /* Titre de carte : style « Titre/4 » */
 .carte-jeu__titre {
@@ -968,7 +964,133 @@ html:has(.navigation:popover-open) {
 }
 
 
-/* ---------- 10. Le défi : typographie fine ---------- */
+/* ---------- 10. Fiches de jeu (Lanterne, Archipel) ---------- */
+
+/* La fiche : ses blocs empilés tous les 40px, comme la page */
+.fiche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2xl);
+}
+
+/* Sur grand écran, la fiche ne s'étale pas : lignes plus faciles à lire */
+.fiche,
+.autre-jeu {
+  max-width: 48rem;
+}
+
+.fiche__bouton {
+  align-self: flex-start;
+}
+
+/* --- Photo et sa légende --- */
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+}
+
+.figure__image {
+  width: 100%;
+  border-radius: var(--rayon-defaut);
+}
+
+/* Légende : style « Texte/Petit », gris */
+.figure__legende {
+  font-size: var(--taille-s);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* --- Infos pratiques : encadré beige --- */
+.infos {
+  padding: var(--espace-xl);
+  background-color: var(--couleur-surface-alternative);
+  border-radius: var(--rayon-defaut);
+}
+
+.infos__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+}
+
+/* Chaque ligne : le nom au-dessus, la valeur en dessous */
+.infos__ligne {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+}
+
+/* Nom : style « Texte/Étiquette » (petites capitales espacées), gris */
+.infos__terme {
+  font-size: var(--taille-s);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Valeur : style « Texte/Corps fort » */
+.infos__valeur {
+  font-weight: 700;
+}
+
+/* --- Sections de la fiche : titre puis contenu --- */
+.section-fiche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+}
+
+/* Le conseil : titre plus petit, texte plus près */
+.section-fiche--conseil {
+  gap: var(--espace-s);
+}
+
+/* --- Liste « Pourquoi on l'aime », avec une coche --- */
+.liste-coches {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  padding: 0;
+  list-style: none;
+}
+
+.liste-coches__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+}
+
+/* --- Galerie : deux photos carrées côte à côte --- */
+.galerie {
+  display: flex;
+  gap: var(--espace-s);
+  padding: 0;
+  list-style: none;
+}
+
+.galerie__item {
+  flex: 1;
+}
+
+/* Photos recadrées en carré, sans être déformées */
+.galerie__image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--rayon-defaut);
+}
+
+/* --- Un autre jeu : la carte garde la largeur d'une carte de la page Jeux --- */
+.autre-jeu__carte {
+  max-width: 23rem;
+}
+
+
+/* ---------- 11. Le défi : typographie fine ---------- */
 
 /* Titres équilibrés : voir la règle h1, h2, h3, h4 dans la partie 2 */
 
@@ -1003,7 +1125,7 @@ p {
 }
 
 
-/* ---------- 11. Utilitaires ---------- */
+/* ---------- 12. Utilitaires ---------- */
 
 /* Les classes qu'on peut poser sur n'importe quel élément.
    Elles sont en dernier pour gagner à poids égal (cours, CM 10). */
