@@ -32,14 +32,14 @@
         </ul>
       </nav>
     </header>
-    <main id="contenu" class="contenu">
-      <nav class="fil-ariane" aria-label="Fil d’Ariane">
-        <ol>
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="contact.html" aria-current="page">Contact</a></li>
-        </ol>
-      </nav>
+    <main id="contenu" class="contenu contenu--page">
       <header class="en-tete-page">
+        <nav class="fil-ariane" aria-label="Fil d’Ariane">
+          <ol class="fil-ariane__liste">
+            <li class="fil-ariane__item"><a class="fil-ariane__lien" href="index.html">Accueil</a></li>
+            <li class="fil-ariane__item"><a class="fil-ariane__lien" href="contact.html" aria-current="page">Contact</a></li>
+          </ol>
+        </nav>
         <h1 class="titre-1">Contact</h1>
         <p class="chapo chapo--lettrine">Une question sur un jeu, une table à réserver, une animation pour votre école ? Écrivez-nous : nous répondons sous 48 heures.</p>
       </header>
@@ -71,23 +71,23 @@
         </div>
         <div class="champ">
           <label class="champ__label" for="message">Message</label>
-          <textarea class="champ__saisie" id="message" name="message" rows="6" required></textarea>
+          <textarea class="champ__saisie champ__saisie--message" id="message" name="message" rows="6" required></textarea>
         </div>
         <div class="champ champ--case">
-          <input id="consentement" name="consentement" type="checkbox" required>
-          <label for="consentement">J’accepte que mes données servent uniquement à traiter ma demande.</label>
+          <input class="champ__case" id="consentement" name="consentement" type="checkbox" required>
+          <label class="champ__label champ__label--case" for="consentement">J’accepte que mes données servent uniquement à traiter ma demande.</label>
         </div>
-        <button class="bouton bouton--principal" type="submit">Envoyer le message<svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></button>
+        <button class="bouton bouton--principal formulaire__bouton" type="submit">Envoyer le message<svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></button>
       </form>
 
       <section class="section-fiche" aria-labelledby="titre-trouver">
         <h2 id="titre-trouver" class="titre-2">Nous trouver</h2>
-        <address>
+        <address class="adresse">
           <ul class="coordonnees">
-            <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="visuellement-cache">Adresse :</span> 7 place des Halles, 25400 Audincourt</li>
-            <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span class="visuellement-cache">Horaires :</span> <span class="sans-coupure">mercredi 14 h – 19 h</span> · <span class="sans-coupure">vendredi 17 h – 23 h</span> · <span class="sans-coupure">samedi 10 h – 18 h</span> · <span class="sans-coupure">dimanche 14 h – 18 h</span></li>
-            <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.99 5.73a2 2 0 0 1-2.01 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span class="visuellement-cache">Courriel :</span> <a href="mailto:bonjour@lederouge.fr">bonjour@lederouge.fr</a></li>
-            <li><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.83 16.57a1 1 0 0 0 1.21-.3l.36-.47A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.47.35a1 1 0 0 0-.29 1.23 14 14 0 0 0 6.39 6.39"/></svg><span class="visuellement-cache">Téléphone :</span> <a href="tel:+33353010033">03&nbsp;53&nbsp;01&nbsp;00&nbsp;33</a></li>
+            <li class="coordonnees__item"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span><span class="visuellement-cache">Adresse :</span> 7 place des Halles, 25400 Audincourt</span></li>
+            <li class="coordonnees__item"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span><span class="visuellement-cache">Horaires :</span> <span class="sans-coupure">mercredi 14 h – 19 h</span> · <span class="sans-coupure">vendredi 17 h – 23 h</span> · <span class="sans-coupure">samedi 10 h – 18 h</span> · <span class="sans-coupure">dimanche 14 h – 18 h</span></span></li>
+            <li class="coordonnees__item"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.99 5.73a2 2 0 0 1-2.01 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><span><span class="visuellement-cache">Courriel :</span> <a class="coordonnees__lien" href="mailto:bonjour@lederouge.fr">bonjour@lederouge.fr</a></span></li>
+            <li class="coordonnees__item"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.83 16.57a1 1 0 0 0 1.21-.3l.36-.47A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.47.35a1 1 0 0 0-.29 1.23 14 14 0 0 0 6.39 6.39"/></svg><span><span class="visuellement-cache">Téléphone :</span> <a class="coordonnees__lien" href="tel:+33353010033">03&nbsp;53&nbsp;01&nbsp;00&nbsp;33</a></span></li>
           </ul>
         </address>
         <img class="plan" src="img/plan-acces.svg" width="312" height="200" alt="Plan d’accès : Le Dé Rouge se trouve sur la place des Halles, à Audincourt." loading="lazy">

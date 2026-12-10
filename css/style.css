@@ -924,6 +924,12 @@ html:has(.navigation:popover-open) {
   font-weight: 700;
 }
 
+/* Texte d'exemple dans un champ vide : gris, bien lisible */
+.champ__saisie::placeholder {
+  color: var(--couleur-texte-secondaire);
+  opacity: 1;
+}
+
 /* La saisie fait 48px de haut : facile à toucher au doigt */
 .champ__saisie {
   width: 100%;
@@ -977,6 +983,7 @@ html:has(.navigation:popover-open) {
 .fiche,
 .figure,
 .citation,
+.formulaire,
 .section-fiche {
   max-width: 48rem;
 }
@@ -1052,9 +1059,15 @@ html:has(.navigation:popover-open) {
   gap: var(--espace-l);
 }
 
-/* Le conseil : titre plus petit, texte plus près */
-.section-fiche--conseil {
+/* Le conseil (fiches) et les liens (404) : le titre plus près du contenu */
+.section-fiche--conseil,
+.section-fiche--liens {
   gap: var(--espace-s);
+}
+
+/* Mentions légales : titre et paragraphes espacés de 12px */
+.section-fiche--mention {
+  gap: var(--espace-m);
 }
 
 /* --- Liste « Pourquoi on l'aime », avec une coche --- */
@@ -1186,7 +1199,161 @@ html:has(.navigation:popover-open) {
 }
 
 
-/* ---------- 12. Le défi : typographie fine ---------- */
+/* ---------- 12. Page Contact ---------- */
+
+/* Les champs du formulaire, espacés de 24px */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xl);
+}
+
+.formulaire__bouton {
+  align-self: flex-start;
+}
+
+/* Aide sous un champ : style « Texte/Petit », gris */
+.champ__aide {
+  font-size: var(--taille-s);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Le message : une zone plus haute, qu'on peut agrandir vers le bas */
+.champ__saisie--message {
+  height: 8.25rem;
+  resize: vertical;
+}
+
+/* Case à cocher : la case à gauche, le texte à droite */
+.champ--case {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  padding-block: var(--espace-m);
+}
+
+/* Case de 24px, à la couleur d'accent quand elle est cochée */
+.champ__case {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--couleur-accent-defaut);
+}
+
+/* Texte de la case : style « Texte/Petit », pas en gras */
+.champ__label--case {
+  font-size: var(--taille-s);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* --- Nous trouver --- */
+
+/* Le navigateur met une adresse en italique : on l'enlève */
+.adresse {
+  font-style: normal;
+}
+
+.coordonnees {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+  padding: 0;
+  list-style: none;
+}
+
+/* L'icône à gauche, le texte à droite */
+.coordonnees__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-m);
+}
+
+.coordonnees__lien {
+  color: inherit;
+  text-decoration: none;
+}
+
+.coordonnees__lien:hover {
+  text-decoration: underline;
+}
+
+/* Le plan est un dessin à petite échelle : au-delà de 30rem, son texte deviendrait énorme */
+.plan {
+  width: 100%;
+  max-width: 30rem;
+  border-radius: var(--rayon-defaut);
+}
+
+
+/* ---------- 13. Mentions légales et page 404 ---------- */
+
+/* Crédits des photos : liste à puces, en petit */
+.credits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+  padding-left: var(--espace-xl);
+  font-size: var(--taille-s);
+  line-height: 1.45;
+}
+
+/* La 404 commence un peu plus bas (40px), comme sur Figma */
+.contenu--erreur {
+  padding-top: var(--espace-2xl);
+}
+
+/* Recherche : même encadré beige que les filtres */
+.recherche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  max-width: 48rem;
+  padding: var(--espace-xl);
+  background-color: var(--couleur-surface-alternative);
+  border-radius: var(--rayon-defaut);
+}
+
+.recherche__bouton {
+  align-self: flex-start;
+}
+
+/* Liens « Ou repartez d'ici » : un lien par ligne, séparés par un filet */
+.liens-utiles {
+  padding: 0;
+  list-style: none;
+}
+
+/* Tout le lien est cliquable : 53px de haut, facile au doigt */
+.lien-fleche {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-m);
+  padding-block: var(--espace-m);
+  font-weight: 700;
+  color: var(--couleur-texte-defaut);
+  text-decoration: none;
+  border-bottom: var(--bordure-fine) solid var(--couleur-bordure-defaut);
+  transition: color var(--duree);
+}
+
+.lien-fleche:hover {
+  color: var(--couleur-accent-defaut);
+}
+
+/* La flèche avance un peu au survol (coupé si « Réduire les animations ») */
+.lien-fleche__icone {
+  transition: transform var(--duree-mouvement);
+}
+
+.lien-fleche:hover .lien-fleche__icone {
+  transform: translateX(4px);
+}
+
+
+/* ---------- 14. Le défi : typographie fine ---------- */
 
 /* Titres équilibrés : voir la règle h1, h2, h3, h4 dans la partie 2 */
 
@@ -1221,7 +1388,7 @@ p {
 }
 
 
-/* ---------- 13. Utilitaires ---------- */
+/* ---------- 15. Utilitaires ---------- */
 
 /* Les classes qu'on peut poser sur n'importe quel élément.
    Elles sont en dernier pour gagner à poids égal (cours, CM 10). */
