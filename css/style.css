@@ -87,9 +87,12 @@ body {
   background-color: var(--couleur-surface-defaut);
 }
 
-/* Les titres utilisent la police de titre */
+/* Les titres utilisent la police de titre.
+   text-wrap: balance (défi) : les lignes d'un titre ont à peu près
+   la même longueur, pas un mot tout seul sur la dernière ligne */
 h1, h2, h3, h4 {
   font-family: var(--police-titre);
+  text-wrap: balance;
 }
 
 /* Les images ne débordent jamais de leur conteneur */
@@ -677,5 +680,40 @@ a {
     grid-column: 2;
     grid-row: 1 / span 4;
     align-self: center;
+  }
+}
+
+
+/* ---------- 9. Le défi : typographie fine ---------- */
+
+/* Titres équilibrés : voir la règle h1, h2, h3, h4 dans la partie 2 */
+
+/* Césure : les mots longs sont coupés avec un tiret en fin de ligne.
+   Le navigateur suit les règles du français grâce à lang="fr" */
+p {
+  hyphens: auto;
+}
+
+/* Lettrine : la première lettre du chapô, en grand et en rouge.
+   ::first-letter la sélectionne sans toucher au HTML :
+   le mot reste entier pour les lecteurs d'écran. */
+.chapo--lettrine::first-letter {
+  float: left;
+  margin-right: var(--espace-s);
+  font-family: var(--police-titre);
+  font-weight: 800;
+  font-size: 2.9em; /* hauteur de 2 lignes de chapô (2 × 1.45) */
+  line-height: 1;
+  color: var(--couleur-accent-defaut);
+}
+
+/* Si le navigateur connaît initial-letter, il cale lui-même
+   la lettre sur 2 lignes, comme dans Figma */
+@supports (initial-letter: 2) {
+  .chapo--lettrine::first-letter {
+    float: none;
+    font-size: inherit;
+    line-height: inherit;
+    initial-letter: 2;
   }
 }
