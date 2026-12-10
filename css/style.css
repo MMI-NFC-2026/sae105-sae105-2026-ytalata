@@ -476,7 +476,8 @@ html:has(.navigation:popover-open) {
 
 /* Fond noir, texte clair, blocs empilés tous les 24px */
 .pied-de-page {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--espace-xl);
   padding: var(--espace-3xl) var(--espace-xl) var(--espace-2xl);
   color: var(--couleur-texte-inverse);
@@ -496,7 +497,8 @@ html:has(.navigation:popover-open) {
 
 /* Adresse : le navigateur la met en italique par défaut, on l'enlève */
 .pied-de-page__adresse {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--espace-xs);
   font-style: normal;
 }
@@ -507,7 +509,8 @@ html:has(.navigation:popover-open) {
 
 /* Courriel et téléphone, avec leur icône */
 .pied-de-page__contact {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--espace-m);
   margin-top: var(--espace-xl);
   padding: 0;
@@ -543,7 +546,8 @@ html:has(.navigation:popover-open) {
 }
 
 .pied-de-page__navigation ul {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--espace-m);
   padding: 0;
   list-style: none;
@@ -556,35 +560,33 @@ html:has(.navigation:popover-open) {
   color: var(--couleur-texte-inverse-doux);
 }
 
-/* Grand écran : adresse à gauche, liens à droite */
+/*
+  Grand écran : adresse à gauche, liens à droite.
+  Les blocs passent en ligne et vont à la ligne quand il faut (flex-wrap) :
+  le logo et le copyright prennent toute la largeur (100 %),
+  l'adresse prend la place qui reste (flex: 1).
+*/
 @media (min-width: 48rem) {
   .pied-de-page {
-    grid-template-columns: 1fr auto;
-    grid-template-areas:
-      "logo      logo"
-      "adresse   navigation"
-      "copyright copyright";
+    flex-direction: row;
+    flex-wrap: wrap;
     column-gap: var(--espace-3xl);
   }
 
-  .logo--pied {
-    grid-area: logo;
+  .logo--pied,
+  .pied-de-page__copyright {
+    width: 100%;
   }
 
   .pied-de-page__adresse {
-    grid-area: adresse;
+    flex: 1;
   }
 
   .pied-de-page__navigation {
-    grid-area: navigation;
     padding-top: 0;
     padding-left: var(--espace-xl);
     border-top: none;
     border-left: var(--bordure-fine) solid var(--couleur-bordure-inverse);
-  }
-
-  .pied-de-page__copyright {
-    grid-area: copyright;
   }
 }
 
@@ -606,7 +608,8 @@ html:has(.navigation:popover-open) {
 
 /* Section standard : 64px en haut et en bas, blocs espacés de 24px */
 .section {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--espace-xl);
   padding-block: var(--espace-3xl);
 }
@@ -618,8 +621,8 @@ html:has(.navigation:popover-open) {
 
 /* Les boutons ne s'étirent pas sur toute la largeur */
 .section > .bouton,
-.accroche > .bouton {
-  justify-self: start;
+.accroche__texte > .bouton {
+  align-self: flex-start;
 }
 
 /* Variantes de fond */
@@ -643,14 +646,22 @@ html:has(.navigation:popover-open) {
 
 /* --- Accroche --- */
 .accroche {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--espace-l);
   padding-top: var(--espace-2xl);
   padding-bottom: var(--espace-3xl);
 }
 
-.accroche > .etiquette {
-  justify-self: start;
+/* Le texte de l'accroche : étiquette, titre, chapô et bouton empilés */
+.accroche__texte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+}
+
+.accroche__texte > .etiquette {
+  align-self: flex-start;
 }
 
 .accroche__image {
@@ -660,7 +671,8 @@ html:has(.navigation:popover-open) {
 
 /* --- Cartes de jeux --- */
 .liste-cartes {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--espace-xl);
   padding: 0;
   list-style: none;
@@ -682,13 +694,14 @@ html:has(.navigation:popover-open) {
 }
 
 .carte-jeu__contenu {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--espace-s);
   padding: var(--espace-l) var(--espace-l) var(--espace-xl);
 }
 
 .carte-jeu__contenu > .etiquette {
-  justify-self: start;
+  align-self: flex-start;
 }
 
 /* Titre de carte : style « Titre/4 » */
@@ -711,7 +724,8 @@ html:has(.navigation:popover-open) {
 
 /* Joueurs, âge et durée : style « Texte/Petit », gris */
 .carte-jeu__infos {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--espace-s);
   padding: 0;
   list-style: none;
@@ -733,26 +747,33 @@ html:has(.navigation:popover-open) {
 
 /* --- Étapes numérotées --- */
 .etapes {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--espace-xl);
   padding: 0;
   list-style: none;
   counter-reset: etape; /* compteur qui démarre à 0 */
 }
 
-/* Le chiffre à gauche, le titre et le texte à droite */
+/*
+  Le titre et le texte à droite ; on laisse de la place à gauche
+  (padding-left) pour le chiffre, qu'on y ancre (position: absolute).
+*/
 .etapes__item {
-  display: grid;
-  grid-template-columns: 1.5rem 1fr;
-  column-gap: var(--espace-l);
-  row-gap: var(--espace-xs);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+  padding-left: calc(1.5rem + var(--espace-l));
   counter-increment: etape; /* +1 à chaque étape */
 }
 
-/* Le chiffre est écrit par le CSS, en « Titre/2 » rouge */
+/* Le chiffre est écrit par le CSS, en « Titre/2 » rouge, en haut à gauche */
 .etapes__item::before {
   content: counter(etape);
-  grid-row: span 2;
+  position: absolute;
+  top: 0;
+  left: 0;
   font-family: var(--police-titre);
   font-size: var(--taille-2xl);
   font-weight: 800;
@@ -772,7 +793,8 @@ html:has(.navigation:popover-open) {
 
 /* --- Témoignage --- */
 .temoignage figure {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--espace-l);
 }
 
@@ -795,30 +817,37 @@ html:has(.navigation:popover-open) {
   gap: var(--espace-l);
 }
 
-/* Grand écran : 3 colonnes pour les cartes et les étapes */
+/*
+  Grand écran : 3 colonnes pour les cartes et les étapes.
+  flex: 1 30% : chacune part de 30 % de la largeur, puis elles se
+  partagent la place qui reste. Avec flex-wrap, la 4e carte
+  (page Jeux) passe à la ligne : 3 cartes par ligne.
+*/
 @media (min-width: 48rem) {
   .liste-cartes,
   .etapes {
-    grid-template-columns: repeat(3, 1fr);
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .liste-cartes > li,
+  .etapes__item {
+    flex: 1 30%;
   }
 }
 
 /* Très grand écran : texte de l'accroche à gauche, photo à droite */
 @media (min-width: 64rem) {
   .accroche {
-    grid-template-columns: 1fr 1fr;
-    column-gap: var(--espace-3xl);
-    align-content: center;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--espace-3xl);
   }
 
-  .accroche > * {
-    grid-column: 1;
-  }
-
-  .accroche > .accroche__image {
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    align-self: center;
+  .accroche__texte,
+  .accroche__image {
+    flex: 1;
+    min-width: 0; /* sinon l'image refuse de rétrécir */
   }
 }
 
