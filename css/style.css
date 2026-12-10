@@ -1353,7 +1353,85 @@ html:has(.navigation:popover-open) {
 }
 
 
-/* ---------- 14. Le défi : typographie fine ---------- */
+/* ---------- 14. Carrousel des coups de cœur (accueil) ---------- */
+
+/*
+  La classe liste-cartes--carrousel est ajoutée par le JavaScript.
+  Sans JS, les cartes restent empilées.
+  Sur mobile : les cartes sont sur une ligne et défilent de côté ;
+  chacune s'arrête bien calée à gauche (scroll-snap).
+*/
+.liste-cartes--carrousel {
+  position: relative; /* garde les textes cachés (« Durée : ») dans le carrousel */
+  flex-direction: row;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+/* Une carte prend 85 % de la largeur : on devine la suivante */
+.liste-cartes--carrousel .liste-cartes__item {
+  flex: 0 0 85%;
+  scroll-snap-align: start;
+}
+
+/* Boutons Précédent / Suivant, aux deux bouts */
+.carrousel {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* hidden (dans le HTML) doit gagner sur display: flex */
+.carrousel[hidden] {
+  display: none;
+}
+
+/* Bouton carré de 48px, facile à toucher au doigt */
+.carrousel__bouton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  color: var(--couleur-texte-defaut);
+  background-color: var(--couleur-surface-defaut);
+  border: var(--bordure-epaisse) solid var(--couleur-bordure-forte);
+  border-radius: var(--rayon-defaut);
+  cursor: pointer;
+  transition:
+    color var(--duree),
+    background-color var(--duree);
+}
+
+.carrousel__bouton:hover {
+  color: var(--couleur-texte-inverse);
+  background-color: var(--couleur-texte-defaut);
+}
+
+/* Au bout du carrousel, le bouton est grisé et ne réagit plus */
+.carrousel__bouton:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Grand écran : les 3 cartes tiennent sur la ligne, pas besoin de boutons */
+@media (min-width: 48rem) {
+  .liste-cartes--carrousel {
+    overflow-x: visible;
+  }
+
+  .liste-cartes--carrousel .liste-cartes__item {
+    flex: 1 30%;
+  }
+
+  .carrousel {
+    display: none;
+  }
+}
+
+
+/* ---------- 15. Le défi : typographie fine ---------- */
 
 /* Titres équilibrés : voir la règle h1, h2, h3, h4 dans la partie 2 */
 
@@ -1388,7 +1466,7 @@ p {
 }
 
 
-/* ---------- 15. Utilitaires ---------- */
+/* ---------- 16. Utilitaires ---------- */
 
 /* Les classes qu'on peut poser sur n'importe quel élément.
    Elles sont en dernier pour gagner à poids égal (cours, CM 10). */
