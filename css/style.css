@@ -58,6 +58,18 @@
 
   /* Largeur maximale du contenu (écrans larges) */
   --largeur-max: 72rem;   /* 1152px */
+
+  /* Durées des transitions (cours, CM 9 : entre 150 et 250 ms) */
+  --duree: 200ms;           /* couleurs, opacité */
+  --duree-mouvement: 200ms; /* déplacements (transform) */
+}
+
+/* « Réduire les animations » activé sur l'appareil :
+   on coupe les déplacements, pas les changements de couleur */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duree-mouvement: 0s;
+  }
 }
 
 
@@ -230,6 +242,20 @@ a {
   border: none;
   border-radius: var(--rayon-defaut);
   cursor: pointer;
+  /* La transition est sur l'état de repos : elle joue à l'aller et au retour */
+  transition:
+    color var(--duree),
+    background-color var(--duree),
+    transform var(--duree-mouvement);
+}
+
+/* Le bouton accuse réception : il monte au survol, s'enfonce au clic */
+.bouton:hover {
+  transform: translateY(-2px);
+}
+
+.bouton:active {
+  transform: translateY(1px);
 }
 
 /* Bouton principal : fond rouge */
@@ -316,12 +342,31 @@ a {
   color: var(--couleur-texte-inverse);
   background-color: var(--couleur-surface-inverse);
   border: 0;
+  /* Fondu à l'ouverture et à la fermeture (cours, TP 5) */
+  opacity: 0;
+  transition:
+    opacity var(--duree),
+    overlay var(--duree) allow-discrete,
+    display var(--duree) allow-discrete;
 }
 
 .navigation:popover-open {
   display: flex;
   flex-direction: column;
   gap: var(--espace-2xl);
+  opacity: 1;
+}
+
+/* L'état d'où part l'apparition : transparent */
+@starting-style {
+  .navigation:popover-open {
+    opacity: 0;
+  }
+}
+
+/* Tant que le menu est ouvert, la page derrière ne défile plus */
+html:has(.navigation:popover-open) {
+  overflow: hidden;
 }
 
 /* Sur le fond sombre, le contour du focus passe en rose pâle pour rester visible */
@@ -363,6 +408,7 @@ a {
   line-height: 1.1;
   color: var(--couleur-texte-inverse);
   text-decoration: none;
+  transition: color var(--duree);
 }
 
 .navigation__lien:hover {
@@ -394,6 +440,8 @@ a {
     overflow: visible;
     color: inherit;
     background: none;
+    opacity: 1;
+    transition: none;
   }
 
   .navigation__liste {
@@ -653,6 +701,7 @@ a {
 .carte-jeu__titre a {
   color: var(--couleur-texte-defaut);
   text-decoration: none;
+  transition: color var(--duree);
 }
 
 .carte-jeu__titre a:hover {
