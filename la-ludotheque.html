@@ -32,25 +32,25 @@
         </ul>
       </nav>
     </header>
-    <main id="contenu" class="contenu">
-      <nav class="fil-ariane" aria-label="Fil d’Ariane">
-        <ol>
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="la-ludotheque.html" aria-current="page">La ludothèque</a></li>
-        </ol>
-      </nav>
+    <main id="contenu" class="contenu contenu--page">
       <header class="en-tete-page">
+        <nav class="fil-ariane" aria-label="Fil d’Ariane">
+          <ol class="fil-ariane__liste">
+            <li class="fil-ariane__item"><a class="fil-ariane__lien" href="index.html">Accueil</a></li>
+            <li class="fil-ariane__item"><a class="fil-ariane__lien" href="la-ludotheque.html" aria-current="page">La ludothèque</a></li>
+          </ol>
+        </nav>
         <h1 class="titre-1">La ludothèque</h1>
         <p class="chapo chapo--lettrine">Ouverte en 2012, la ludothèque du Dé Rouge prête plus de 800 jeux à 350 familles adhérentes. Une association de 25 bénévoles et 2 ludothécaires.</p>
       </header>
 
       <figure class="figure video">
-        <video controls preload="metadata" width="1280" height="720" playsinline>
+        <video class="figure__video" controls preload="metadata" width="1280" height="720" playsinline>
           <source src="video/soiree-jeux.mp4" type="video/mp4">
           <track kind="subtitles" src="video/soiree-jeux.vtt" srclang="fr" label="Français" default>
           <p>Votre navigateur ne lit pas la vidéo. <a href="video/soiree-jeux.mp4">Télécharger la vidéo (MP4)</a>.</p>
         </video>
-        <figcaption>Une soirée jeux au Dé Rouge — 25 s, sans son, sous-titrée</figcaption>
+        <figcaption class="figure__legende">Une soirée jeux au Dé Rouge — 25 s, sans son, sous-titrée</figcaption>
       </figure>
 
       <section class="section-fiche" aria-labelledby="titre-histoire">
@@ -60,18 +60,18 @@
       </section>
 
       <figure class="citation">
-        <blockquote>
+        <blockquote class="citation__texte">
           <p>« Le jeu, c’est la seule activité où l’on a le droit de perdre devant tout le monde, et d’en rire. »</p>
         </blockquote>
-        <figcaption>Nadia Benmoussa, ludothécaire</figcaption>
+        <figcaption class="citation__auteur">Nadia Benmoussa, ludothécaire</figcaption>
       </figure>
 
       <section class="section-fiche" aria-labelledby="titre-equipe">
         <h2 id="titre-equipe" class="titre-2">L’équipe</h2>
         <ul class="equipe">
-          <li><p class="equipe__nom">Nadia Benmoussa</p><p class="equipe__role">Ludothécaire</p></li>
-          <li><p class="equipe__nom">Thomas Girard</p><p class="equipe__role">Ludothécaire</p></li>
-          <li><p class="equipe__nom">Hélène Vuillemin</p><p class="equipe__role">Présidente</p></li>
+          <li class="equipe__membre"><p class="equipe__nom">Nadia Benmoussa</p><p class="equipe__role">Ludothécaire</p></li>
+          <li class="equipe__membre"><p class="equipe__nom">Thomas Girard</p><p class="equipe__role">Ludothécaire</p></li>
+          <li class="equipe__membre"><p class="equipe__nom">Hélène Vuillemin</p><p class="equipe__role">Présidente</p></li>
         </ul>
       </section>
 

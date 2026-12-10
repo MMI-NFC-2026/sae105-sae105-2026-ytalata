@@ -973,9 +973,11 @@ html:has(.navigation:popover-open) {
   gap: var(--espace-2xl);
 }
 
-/* Sur grand écran, la fiche ne s'étale pas : lignes plus faciles à lire */
+/* Sur grand écran, le texte ne s'étale pas : lignes plus faciles à lire */
 .fiche,
-.autre-jeu {
+.figure,
+.citation,
+.section-fiche {
   max-width: 48rem;
 }
 
@@ -990,9 +992,15 @@ html:has(.navigation:popover-open) {
   gap: var(--espace-s);
 }
 
-.figure__image {
+.figure__image,
+.figure__video {
   width: 100%;
   border-radius: var(--rayon-defaut);
+}
+
+/* Fond sombre derrière la vidéo, le temps qu'elle charge */
+.figure__video {
+  background-color: var(--couleur-surface-inverse);
 }
 
 /* Légende : style « Texte/Petit », gris */
@@ -1090,7 +1098,95 @@ html:has(.navigation:popover-open) {
 }
 
 
-/* ---------- 11. Le défi : typographie fine ---------- */
+/* ---------- 11. Page La ludothèque ---------- */
+
+/* --- Citation : encadré sombre --- */
+.citation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  padding: var(--espace-xl);
+  color: var(--couleur-texte-inverse);
+  background-color: var(--couleur-surface-inverse);
+  border-radius: var(--rayon-defaut);
+}
+
+/* La phrase : style « Titre/3 » */
+.citation__texte {
+  font-family: var(--police-titre);
+  font-size: var(--taille-xl);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Qui l'a dit : style « Texte/Corps fort », rose pâle */
+.citation__auteur {
+  font-weight: 700;
+  color: var(--couleur-texte-inverse-doux);
+}
+
+/* --- L'équipe : le nom, puis le rôle en dessous --- */
+.equipe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  padding: 0;
+  list-style: none;
+}
+
+.equipe__membre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xs);
+}
+
+.equipe__nom {
+  font-weight: 700;
+}
+
+/* Rôle : style « Texte/Petit », gris */
+.equipe__role {
+  font-size: var(--taille-s);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* --- Partenaires : logos sur des cartes beiges, 2 par ligne --- */
+.partenaires {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  padding: 0;
+  list-style: none;
+}
+
+/* flex: 1 40% : deux cartes par ligne, qui se partagent la place */
+.partenaire {
+  display: flex;
+  flex: 1 40%;
+  align-items: center;
+  justify-content: center;
+  min-height: 6rem;
+  padding: var(--espace-l) var(--espace-m);
+  background-color: var(--couleur-surface-alternative);
+  border-radius: var(--rayon-defaut);
+}
+
+/* Logo : 64px de haut, la largeur suit */
+.partenaire__logo {
+  width: auto;
+  height: 4rem;
+}
+
+/* Grand écran : les 4 logos sur une ligne */
+@media (min-width: 48rem) {
+  .partenaire {
+    flex-basis: 20%;
+  }
+}
+
+
+/* ---------- 12. Le défi : typographie fine ---------- */
 
 /* Titres équilibrés : voir la règle h1, h2, h3, h4 dans la partie 2 */
 
@@ -1125,7 +1221,7 @@ p {
 }
 
 
-/* ---------- 12. Utilitaires ---------- */
+/* ---------- 13. Utilitaires ---------- */
 
 /* Les classes qu'on peut poser sur n'importe quel élément.
    Elles sont en dernier pour gagner à poids égal (cours, CM 10). */
