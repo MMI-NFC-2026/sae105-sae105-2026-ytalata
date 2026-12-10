@@ -183,17 +183,7 @@ a {
 }
 
 
-/* ---------- 4. Accessibilité ---------- */
-
-/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
-.visuellement-cache {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+/* ---------- 4. Lien d'évitement ---------- */
 
 /* Lien « Aller au contenu » : caché, il apparaît au clavier */
 .lien-evitement {
@@ -210,12 +200,6 @@ a {
 
 .lien-evitement:focus {
   transform: translateY(0);
-}
-
-
-/* Groupe de mots à garder sur une seule ligne (ex. un créneau horaire) */
-.sans-coupure {
-  white-space: nowrap;
 }
 
 
@@ -517,7 +501,7 @@ html:has(.navigation:popover-open) {
   list-style: none;
 }
 
-.pied-de-page__contact li {
+.pied-de-page__moyen {
   display: flex;
   align-items: center;
   gap: var(--espace-s);
@@ -530,12 +514,12 @@ html:has(.navigation:popover-open) {
 }
 
 /* Tous les liens du pied de page : clairs, soulignés au survol */
-.pied-de-page a {
+.pied-de-page__lien {
   color: var(--couleur-texte-inverse);
   text-decoration: none;
 }
 
-.pied-de-page a:hover {
+.pied-de-page__lien:hover {
   text-decoration: underline;
 }
 
@@ -545,7 +529,7 @@ html:has(.navigation:popover-open) {
   border-top: var(--bordure-fine) solid var(--couleur-bordure-inverse);
 }
 
-.pied-de-page__navigation ul {
+.pied-de-page__liste {
   display: flex;
   flex-direction: column;
   gap: var(--espace-m);
@@ -615,7 +599,7 @@ html:has(.navigation:popover-open) {
 }
 
 /* Les paragraphes ne deviennent pas trop longs à lire */
-.section > p {
+.section__texte {
   max-width: 40rem;
 }
 
@@ -711,13 +695,13 @@ html:has(.navigation:popover-open) {
   line-height: 1.25;
 }
 
-.carte-jeu__titre a {
+.carte-jeu__lien {
   color: var(--couleur-texte-defaut);
   text-decoration: none;
   transition: color var(--duree);
 }
 
-.carte-jeu__titre a:hover {
+.carte-jeu__lien:hover {
   color: var(--couleur-accent-defaut);
   text-decoration: underline;
 }
@@ -734,7 +718,7 @@ html:has(.navigation:popover-open) {
   color: var(--couleur-texte-secondaire);
 }
 
-.carte-jeu__infos li {
+.carte-jeu__info {
   display: flex;
   align-items: center;
   gap: var(--espace-s);
@@ -787,19 +771,19 @@ html:has(.navigation:popover-open) {
   line-height: 1.25;
 }
 
-.etapes__item p {
+.etapes__texte {
   color: var(--couleur-texte-secondaire);
 }
 
 /* --- Témoignage --- */
-.temoignage figure {
+.temoignage__figure {
   display: flex;
   flex-direction: column;
   gap: var(--espace-l);
 }
 
 /* Citation : style « Titre/3 » */
-.temoignage blockquote {
+.temoignage__citation {
   max-width: 40rem;
   font-family: var(--police-titre);
   font-size: var(--taille-xl);
@@ -807,7 +791,7 @@ html:has(.navigation:popover-open) {
   line-height: 1.2;
 }
 
-.temoignage figcaption {
+.temoignage__auteur {
   font-weight: 700;
   color: var(--couleur-texte-inverse-doux);
 }
@@ -830,7 +814,7 @@ html:has(.navigation:popover-open) {
     flex-wrap: wrap;
   }
 
-  .liste-cartes > li,
+  .liste-cartes__item,
   .etapes__item {
     flex: 1 30%;
   }
@@ -884,4 +868,25 @@ p {
     line-height: inherit;
     initial-letter: 2;
   }
+}
+
+
+/* ---------- 10. Utilitaires ---------- */
+
+/* Les classes qu'on peut poser sur n'importe quel élément.
+   Elles sont en dernier pour gagner à poids égal (cours, CM 10). */
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.visuellement-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Groupe de mots à garder sur une seule ligne (ex. un créneau horaire) */
+.sans-coupure {
+  white-space: nowrap;
 }
