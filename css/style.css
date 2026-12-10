@@ -162,7 +162,9 @@ a {
 }
 
 /* Texte/Chapô : Libre Franklin 22px, gris */
+/* Chapô : pas plus de 40rem de large, sinon les lignes sont trop longues à lire */
 .chapo {
+  max-width: 40rem;
   font-size: var(--taille-l);
   line-height: 1.45;
   color: var(--couleur-texte-secondaire);
@@ -586,7 +588,8 @@ html:has(.navigation:popover-open) {
 .pied-de-page,
 .bandeau,
 .accroche,
-.section {
+.section,
+.contenu--page {
   padding-inline: max(var(--espace-xl), (100% - var(--largeur-max)) / 2);
 }
 
@@ -836,7 +839,136 @@ html:has(.navigation:popover-open) {
 }
 
 
-/* ---------- 9. Le défi : typographie fine ---------- */
+/* ---------- 9. Pages intérieures et page Les jeux ---------- */
+
+/* Pages intérieures (pas l'accueil) : les blocs empilés tous les 40px */
+.contenu--page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2xl);
+  padding-top: var(--espace-l);
+  padding-bottom: var(--espace-3xl);
+}
+
+/* Fil d'Ariane, titre et chapô, serrés */
+.en-tete-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+}
+
+/* --- Fil d'Ariane : style « Texte/Petit », gris --- */
+.fil-ariane__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-s);
+  padding: 0;
+  list-style: none;
+  font-size: var(--taille-s);
+  line-height: 1.45;
+  color: var(--couleur-texte-secondaire);
+}
+
+/* Une barre « / » entre deux liens, écrite par le CSS */
+.fil-ariane__item + .fil-ariane__item::before {
+  content: "/";
+  margin-right: var(--espace-s);
+}
+
+.fil-ariane__lien {
+  color: inherit;
+  text-decoration: none;
+}
+
+.fil-ariane__lien:hover {
+  text-decoration: underline;
+}
+
+/* --- Filtres : un encadré sur fond beige --- */
+.filtres {
+  padding: var(--espace-xl);
+  background-color: var(--couleur-surface-alternative);
+  border-radius: var(--rayon-defaut);
+}
+
+/* On enlève le cadre que le navigateur met autour d'un fieldset */
+.filtres__groupe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Titre de l'encadré : style « Titre/4 » */
+.filtres__legende {
+  margin-bottom: var(--espace-l); /* la légende ne suit pas le gap */
+  padding: 0;
+  font-family: var(--police-titre);
+  font-size: var(--taille-l);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* Le bouton garde sa largeur */
+.filtres__bouton {
+  align-self: flex-start;
+}
+
+/* --- Champ de formulaire : étiquette au-dessus, saisie en dessous --- */
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+}
+
+/* Étiquette : style « Texte/Corps fort » */
+.champ__label {
+  font-weight: 700;
+}
+
+/* La saisie fait 48px de haut : facile à toucher au doigt */
+.champ__saisie {
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--espace-m) var(--espace-l);
+  font: inherit; /* un champ n'hérite pas de la police */
+  color: var(--couleur-texte-defaut);
+  background-color: var(--couleur-surface-defaut);
+  border: var(--bordure-fine) solid var(--couleur-bordure-champ);
+  border-radius: var(--rayon-defaut);
+}
+
+/* --- Résultats --- */
+.resultats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-xl);
+}
+
+/* Compteur : un titre h2, mais au style « Texte/Corps fort » */
+.resultats__compteur {
+  font-family: var(--police-texte);
+  font-size: var(--taille-m);
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+/* Grand écran : les deux champs et le bouton sur une seule ligne */
+@media (min-width: 48rem) {
+  .filtres__groupe {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .filtres__groupe > .champ {
+    flex: 1;
+  }
+}
+
+
+/* ---------- 10. Le défi : typographie fine ---------- */
 
 /* Titres équilibrés : voir la règle h1, h2, h3, h4 dans la partie 2 */
 
@@ -871,7 +1003,7 @@ p {
 }
 
 
-/* ---------- 10. Utilitaires ---------- */
+/* ---------- 11. Utilitaires ---------- */
 
 /* Les classes qu'on peut poser sur n'importe quel élément.
    Elles sont en dernier pour gagner à poids égal (cours, CM 10). */

@@ -32,20 +32,20 @@
         </ul>
       </nav>
     </header>
-    <main id="contenu" class="contenu">
-      <nav class="fil-ariane" aria-label="Fil d’Ariane">
-        <ol>
-          <li><a href="index.html">Accueil</a></li>
-          <li><a href="jeux.html" aria-current="page">Les jeux</a></li>
-        </ol>
-      </nav>
+    <main id="contenu" class="contenu contenu--page">
       <header class="en-tete-page">
+        <nav class="fil-ariane" aria-label="Fil d’Ariane">
+          <ol class="fil-ariane__liste">
+            <li class="fil-ariane__item"><a class="fil-ariane__lien" href="index.html">Accueil</a></li>
+            <li class="fil-ariane__item"><a class="fil-ariane__lien" href="jeux.html" aria-current="page">Les jeux</a></li>
+          </ol>
+        </nav>
         <h1 class="titre-1">Les jeux</h1>
         <p class="chapo chapo--lettrine">Plus de 800 jeux à emprunter : en voici une sélection. Le catalogue complet se consulte sur place.</p>
       </header>
 
       <form class="filtres" action="jeux.html" method="get">
-        <fieldset>
+        <fieldset class="filtres__groupe">
           <legend class="filtres__legende">Filtrer les jeux</legend>
           <div class="champ">
             <label class="champ__label" for="filtre-type">Type</label>
@@ -66,7 +66,7 @@
               <option value="6+">6 et plus</option>
             </select>
           </div>
-          <button class="bouton bouton--principal" type="submit">Filtrer<svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
+          <button class="bouton bouton--principal filtres__bouton" type="submit">Filtrer<svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button>
         </fieldset>
       </form>
 
