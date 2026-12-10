@@ -257,14 +257,12 @@ a {
 
 /* ---------- 6. En-tête et menu ---------- */
 
-/* Mobile : le logo sur une ligne, le menu sur la ligne suivante */
+/* Mobile : le logo à gauche, le bouton ☰ à droite (64px de haut) */
 .en-tete {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  column-gap: var(--espace-xl);
-  padding: var(--espace-m) var(--espace-xl);
+  min-height: 4rem;
   background-color: var(--couleur-surface-defaut);
   border-bottom: var(--bordure-fine) solid var(--couleur-bordure-defaut);
 }
@@ -287,65 +285,141 @@ a {
   color: var(--couleur-accent-defaut);
 }
 
-/* Bouton ☰ : masqué tant que le JavaScript n'est pas écrit (jeudi) */
+/* Boutons ☰ et ✕ : 48px, sans fond ni bordure */
 .bouton-menu {
-  display: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
 
-/* Le menu prend toute la largeur, sous le logo */
+/*
+  Le menu est un popover (vu en cours, TP 5) :
+  - popovertarget sur le bouton ☰ l'ouvre, sans JavaScript ;
+  - fermé, le navigateur le cache tout seul ;
+  - ouvert, il passe au-dessus de la page (Échap ou ✕ le ferme).
+  Mobile : il couvre tout l'écran, sur fond sombre (Figma « menu ouvert »).
+*/
 .navigation {
   width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0 var(--espace-m) var(--espace-3xl) var(--espace-xl);
+  color: var(--couleur-texte-inverse);
+  background-color: var(--couleur-surface-inverse);
+  border: 0;
 }
 
+.navigation:popover-open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2xl);
+}
+
+/* Sur le fond sombre, le contour du focus passe en rose pâle pour rester visible */
+.navigation:popover-open :focus-visible {
+  outline-color: var(--couleur-texte-inverse-doux);
+}
+
+/* En haut du menu ouvert : le logo et le bouton ✕ */
+.navigation__haut {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4rem;
+}
+
+.logo--menu {
+  color: var(--couleur-texte-inverse);
+}
+
+.logo--menu .logo__picto {
+  color: var(--couleur-texte-inverse-doux);
+}
+
+/* Les liens, les uns sous les autres, en « Titre/2 » */
 .navigation__liste {
   display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--espace-m);
+  flex-direction: column;
+  gap: var(--espace-l);
   padding: 0;
   list-style: none;
 }
 
-/* Liens du menu : 32px de haut minimum pour viser au doigt */
 .navigation__lien {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2rem;
-  font-size: var(--taille-s);
-  font-weight: 700;
-  color: var(--couleur-texte-defaut);
+  display: inline-block;
+  padding-block: var(--espace-xs);
+  font-family: var(--police-titre);
+  font-size: var(--taille-2xl);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--couleur-texte-inverse);
   text-decoration: none;
 }
 
 .navigation__lien:hover {
-  color: var(--couleur-accent-defaut);
+  color: var(--couleur-texte-inverse-doux);
 }
 
-/* Page en cours : en rouge et soulignée */
+/* Page en cours : autre couleur ET soulignée (pas seulement la couleur) */
 .navigation__lien[aria-current="page"] {
-  color: var(--couleur-accent-defaut);
+  color: var(--couleur-texte-inverse-doux);
   text-decoration: underline;
   text-decoration-thickness: var(--bordure-epaisse);
-  text-underline-offset: 0.4em;
+  text-underline-offset: 0.2em;
 }
 
-/* Grand écran (à partir de 768px) : logo et menu sur la même ligne */
+/* Grand écran (à partir de 768px) : plus de ☰, le menu est toujours visible */
 @media (min-width: 48rem) {
-  .en-tete {
-    flex-wrap: nowrap;
-    min-height: 4rem;
-    padding-block: 0;
+  .bouton-menu,
+  .navigation__haut {
+    display: none;
   }
 
+  /* On annule le style « panneau » : le menu reprend sa place dans l'en-tête */
   .navigation {
+    display: block;
+    position: static;
     width: auto;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+    color: inherit;
+    background: none;
   }
 
   .navigation__liste {
-    column-gap: var(--espace-xl);
+    flex-direction: row;
+    gap: var(--espace-xl);
   }
 
   .navigation__lien {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding-block: 0;
+    font-family: var(--police-texte);
     font-size: var(--taille-m);
+    font-weight: 700;
+    line-height: inherit;
+    color: var(--couleur-texte-defaut);
+  }
+
+  .navigation__lien:hover {
+    color: var(--couleur-accent-defaut);
+  }
+
+  .navigation__lien[aria-current="page"] {
+    color: var(--couleur-accent-defaut);
+    text-underline-offset: 0.4em;
   }
 }
 
