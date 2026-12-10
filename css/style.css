@@ -201,6 +201,12 @@ a {
 }
 
 
+/* Groupe de mots à garder sur une seule ligne (ex. un créneau horaire) */
+.sans-coupure {
+  white-space: nowrap;
+}
+
+
 /* ---------- 5. Icônes et boutons ---------- */
 
 /* Les icônes SVG prennent la couleur du texte */
@@ -470,6 +476,7 @@ a {
 */
 .en-tete,
 .pied-de-page,
+.bandeau,
 .accroche,
 .section {
   padding-inline: max(var(--espace-xl), (100% - var(--largeur-max)) / 2);
@@ -501,6 +508,15 @@ a {
 .section--inverse {
   color: var(--couleur-texte-inverse);
   background-color: var(--couleur-surface-inverse);
+}
+
+/* --- Bandeau d'annonce (issue #2) : fond rouge, texte clair en gras --- */
+.bandeau {
+  padding-block: var(--espace-m);
+  font-weight: 700;
+  color: var(--couleur-texte-inverse);
+  background-color: var(--couleur-accent-defaut);
+  hyphens: manual; /* annonce courte : on ne coupe pas les mots */
 }
 
 /* --- Accroche --- */
