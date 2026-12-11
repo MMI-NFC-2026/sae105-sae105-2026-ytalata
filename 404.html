@@ -8,27 +8,27 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700&family=Newsreader:wght@600;800&display=swap">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
   </head>
   <body>
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
     <header class="en-tete">
-      <a class="logo" href="index.html"><svg class="logo__picto" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg><span>Le Dé Rouge</span></a>
+      <a class="logo" href="/index.html"><svg class="logo__picto" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg><span>Le Dé Rouge</span></a>
       <button class="bouton-menu" type="button" popovertarget="menu-principal">
         <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/></svg><span class="visuellement-cache">Menu</span>
       </button>
       <nav id="menu-principal" class="navigation" popover aria-label="Navigation principale">
         <div class="navigation__haut">
-          <a class="logo logo--menu" href="index.html"><svg class="logo__picto" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg><span>Le Dé Rouge</span></a>
+          <a class="logo logo--menu" href="/index.html"><svg class="logo__picto" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg><span>Le Dé Rouge</span></a>
           <button class="bouton-menu" type="button" popovertarget="menu-principal" popovertargetaction="hide" autofocus>
             <svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><span class="visuellement-cache">Fermer le menu</span>
           </button>
         </div>
         <ul class="navigation__liste">
-          <li><a class="navigation__lien" href="jeux.html">Les jeux</a></li>
-          <li><a class="navigation__lien" href="la-ludotheque.html">La ludothèque</a></li>
-          <li><a class="navigation__lien" href="contact.html">Contact</a></li>
-          <li><a class="navigation__lien" href="mentions-legales.html">Mentions légales</a></li>
+          <li><a class="navigation__lien" href="/jeux.html">Les jeux</a></li>
+          <li><a class="navigation__lien" href="/la-ludotheque.html">La ludothèque</a></li>
+          <li><a class="navigation__lien" href="/contact.html">Contact</a></li>
+          <li><a class="navigation__lien" href="/mentions-legales.html">Mentions légales</a></li>
         </ul>
       </nav>
     </header>
@@ -39,7 +39,7 @@
         <p class="chapo">Le lien est peut-être ancien, ou l’adresse mal saisie. Cherchez un jeu, ou repartez d’une page connue.</p>
       </header>
 
-      <form class="recherche" role="search" action="jeux.html" method="get">
+      <form class="recherche" role="search" action="/jeux.html" method="get">
         <div class="champ">
           <label class="champ__label" for="recherche">Rechercher un jeu</label>
           <input class="champ__saisie" id="recherche" name="q" type="search" placeholder="Nom, type ou âge…">
@@ -50,10 +50,10 @@
       <section class="section-fiche section-fiche--liens" aria-labelledby="titre-repartir">
         <h2 id="titre-repartir" class="titre-3">Ou repartez d’ici</h2>
         <ul class="liens-utiles">
-          <li class="liens-utiles__item"><a class="lien-fleche" href="index.html">Accueil<svg class="icone lien-fleche__icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a></li>
-          <li class="liens-utiles__item"><a class="lien-fleche" href="jeux.html">Les jeux<svg class="icone lien-fleche__icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a></li>
-          <li class="liens-utiles__item"><a class="lien-fleche" href="la-ludotheque.html">La ludothèque<svg class="icone lien-fleche__icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a></li>
-          <li class="liens-utiles__item"><a class="lien-fleche" href="contact.html">Contact<svg class="icone lien-fleche__icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a></li>
+          <li class="liens-utiles__item"><a class="lien-fleche" href="/index.html">Accueil<svg class="icone lien-fleche__icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a></li>
+          <li class="liens-utiles__item"><a class="lien-fleche" href="/jeux.html">Les jeux<svg class="icone lien-fleche__icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a></li>
+          <li class="liens-utiles__item"><a class="lien-fleche" href="/la-ludotheque.html">La ludothèque<svg class="icone lien-fleche__icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a></li>
+          <li class="liens-utiles__item"><a class="lien-fleche" href="/contact.html">Contact<svg class="icone lien-fleche__icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></a></li>
         </ul>
       </section>
     </main>
@@ -70,10 +70,10 @@
       </address>
       <nav class="pied-de-page__navigation" aria-label="Liens du pied de page">
         <ul class="pied-de-page__liste">
-          <li><a class="pied-de-page__lien" href="jeux.html">Les jeux</a></li>
-          <li><a class="pied-de-page__lien" href="la-ludotheque.html">La ludothèque</a></li>
-          <li><a class="pied-de-page__lien" href="contact.html">Contact</a></li>
-          <li><a class="pied-de-page__lien" href="mentions-legales.html">Mentions légales</a></li>
+          <li><a class="pied-de-page__lien" href="/jeux.html">Les jeux</a></li>
+          <li><a class="pied-de-page__lien" href="/la-ludotheque.html">La ludothèque</a></li>
+          <li><a class="pied-de-page__lien" href="/contact.html">Contact</a></li>
+          <li><a class="pied-de-page__lien" href="/mentions-legales.html">Mentions légales</a></li>
         </ul>
       </nav>
       <p class="pied-de-page__copyright"><small>© 2027 Le Dé Rouge — association loi 1901</small></p>
