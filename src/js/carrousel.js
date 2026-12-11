@@ -1,5 +1,13 @@
 /*
+  Aide de l'assistant IA Claude (Anthropic, Claude Opus 5.5) pour écrire et corriger ce code.
+  J'ai relu, testé et fait expliquer chaque étape.
+  Prompt (demande d'aide) : « Fais le carrousel des coups de cœur de l'accueil, avec des boutons
+  Précédent et Suivant, en amélioration progressive, au niveau du cours. »
+*/
+
+/*
   Carrousel des coups de cœur (page d'accueil)
+  On le voit sur : https://le-de-rouge-ytalata.netlify.app/index.html
 
   Sans JavaScript, les cartes restent empilées : tout reste lisible.
   Avec JavaScript, sur mobile, elles défilent une par une, avec les

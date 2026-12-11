@@ -1,6 +1,15 @@
 /*
+  Aide de l'assistant IA Claude (Anthropic, Claude Opus 5.5) pour écrire et corriger ce code.
+  J'ai relu, testé et fait expliquer chaque étape.
+  Prompt (demande d'aide) : la demande du client de l'issue n° 3 (« Voir les jeux en grand »),
+  copiée telle quelle : ouvrir les photos des fiches en grand, avec précédente,
+  suivante, fermer et la légende.
+*/
+
+/*
   Visionneuse de photos (demande du client, issue n° 3)
-  On la voit sur : lanterne.html et archipel.html
+  On la voit sur : https://le-de-rouge-ytalata.netlify.app/lanterne.html
+  et https://le-de-rouge-ytalata.netlify.app/archipel.html
 
   Sans JavaScript, les photos restent simplement dans la fiche.
   Avec JavaScript, chaque photo devient un bouton : on la touche,

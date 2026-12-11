@@ -1,3 +1,12 @@
+/*
+  Aide de l'assistant IA Claude (Anthropic, Claude Opus 5.5) pour écrire et corriger
+  cette feuille, à partir de ma maquette Figma et de ses variables.
+  J'ai relu, testé et fait expliquer chaque étape.
+  Prompts (demandes d'aide) : « Fais le CSS de la page … d'après la maquette », « passe la mise en page
+  de grid à flex (programme du S1) », « remplace les sélecteurs de balises par des
+  classes BEM », « ajoute le mouvement (transitions, prefers-reduced-motion) ».
+*/
+
 /* ==========================================================
    Le Dé Rouge — feuille de style
    Charte « Éditorial sobre »
