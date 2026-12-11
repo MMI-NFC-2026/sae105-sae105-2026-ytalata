@@ -1286,9 +1286,12 @@ html:has(.navigation:popover-open) {
 }
 
 /* Le plan est un dessin à petite échelle : au-delà de 30rem, son texte deviendrait énorme */
+/* Plan Google Maps : toute la largeur, hauteur fixe, sans bordure */
 .plan {
   width: 100%;
   max-width: 30rem;
+  height: 15rem;
+  border: 0;
   border-radius: var(--rayon-defaut);
 }
 

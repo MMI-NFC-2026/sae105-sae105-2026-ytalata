@@ -46,7 +46,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : 
 
 - Photos de 1920 px (3,6 Mo au total) exportées en WebP, en 480 et 960 px de large (environ 720 Ko pour les 22 fichiers) ; `srcset` + `sizes` pour que le navigateur choisisse la plus petite utile.
 - `width` et `height` sur chaque image (pas de saut de mise en page), `loading="lazy"` partout sauf la photo d’accroche (`fetchpriority="high"`).
-- Plan d’accès en SVG (1 Ko).
+- Plan d’accès : au départ un plan dessiné en SVG, remplacé par une carte Google Maps. L’adresse du kit (7 place des Halles) n’existe ni sur Google Maps ni sur OpenStreetMap, alors la carte montre la ville d’Audincourt sans repère précis, pour ne rien inventer. L’iframe a `loading="lazy"` : elle ne se charge que quand on arrive dessus.
 - Vidéo : 5,9 Mo, ce qui reste lourd. J’ai essayé de la réduire en 960×540, mais le fichier obtenu était plus gros (13 Mo), donc j’ai gardé l’original. Grâce à `preload="metadata"`, elle n’est téléchargée que si on lance la lecture.
 
 ## Le JavaScript
