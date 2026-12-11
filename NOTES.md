@@ -19,11 +19,22 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : 
 - Typographie de CONTENU.md conservée : espace insécable avant « : » et dans les guillemets, espace fine insécable avant « ; », « ? » et « € ».
 - Validation : aucune erreur. Le validateur a seulement signalé que le numéro de téléphone pouvait se couper en fin de ligne sur mobile. J’ai remplacé les espaces par des `&nbsp;`, une solution que je ne connaissais pas.
 - Vidéo : je n’ai pas trouvé de vidéo d’1 min 20 sur Pexels, la plupart durent entre 20 et 30 secondes. J’ai choisi celle de Pavel Danilyuk (25 s), qui correspond bien au thème, et j’ai corrigé la légende pour indiquer la vraie durée. Comme elle n’a pas de son, les sous-titres décrivent ce qu’on voit à l’écran.
-- À faire : l’hébergeur dans les mentions légales (quand le site sera en ligne), l’`action` du formulaire de contact (pas de serveur pour l’instant).
+- Hébergeur ajouté dans les mentions légales : Netlify (adresse vérifiée sur leur site). Il reste l’`action` du formulaire de contact, vu qu’il n’y a pas de serveur pour l’instant.
 
 ## Le CSS
 
+- J’ai repris les variables de Figma avec les mêmes noms (couleurs, espacements, tailles), comme ça je retrouve tout facilement entre la maquette et le code.
+- J’ai fait le mobile d’abord, puis deux paliers : 48rem pour la tablette et 64rem pour l’ordi.
+- Au début j’avais utilisé `grid` pour certaines mises en page, mais en relisant le cours j’ai vu que la grille c’est au S2. J’ai tout repassé en `flex`. Petit souci : sur la page Jeux, les 6 cartes se sont retrouvées sur une seule ligne. Réglé avec `flex-wrap`.
+- J’avais aussi visé des balises dans mes blocs (genre `.carte-jeu a`). Je les ai remplacées par des vraies classes BEM (`.carte-jeu__lien`), c’est plus propre et ça respecte la méthode du cours.
+- Sur la page Contact, la page débordait sur le côté en mobile. Le problème venait des horaires : avec le `flex`, chaque morceau devenait un élément à part. J’ai mis le texte dans un `span` et c’est rentré dans l’ordre.
+- Les animations sont courtes (200 ms) et les déplacements se coupent si la personne a activé « Réduire les animations ».
+
 ## Le défi de ma charte
+
+- Mon défi, c’était la typographie fine. J’ai fait une lettrine sur le chapô avec `::first-letter`, et j’utilise `initial-letter` seulement si le navigateur le connaît (avec `@supports`), sinon la lettrine reste quand même correcte.
+- Les titres sont équilibrés avec `text-wrap: balance`, pour éviter un mot tout seul sur la dernière ligne, et j’ai activé la césure (`hyphens: auto`) sur les textes.
+- Sur ordi, la lettrine se retrouvait parfois seule sur sa ligne parce que le chapô était trop large. J’ai limité sa largeur à 40rem et ça a réglé le problème.
 
 ## L’accessibilité
 
@@ -40,9 +51,16 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : 
 
 ## Le JavaScript
 
+- Carrousel des coups de cœur sur l’accueil : sans JavaScript, les cartes restent simplement empilées. Avec, elles défilent une par une sur mobile avec deux boutons, qui se grisent au début et à la fin.
+- Si « Réduire les animations » est activé, le carrousel saute directement à la carte suivante au lieu de glisser.
+- Le carrousel faisait déborder toute la page sur le côté. C’était les textes cachés pour les lecteurs d’écran qui sortaient du cadre. Corrigé avec `position: relative`.
+- Visionneuse pour la demande du client (issue n° 3) : sur Lanterne et Archipel, on clique sur une photo et elle s’ouvre en grand dans un `<dialog>`, avec précédente / suivante, ✕ ou Échap pour fermer, et la légende quand il y en a une. Quand on ferme, on revient au même endroit de la fiche.
+- J’ai rangé mes scripts dans `src/js/`, comme demandé dans l’issue.
+
 ## L’IA
 
 - J’ai utilisé l’assistant Claude (Anthropic) comme un outil, surtout pour l’intégration : écrire le HTML des pages à partir de ma maquette et du contenu fourni, valider le code, intégrer la vidéo et ses sous-titres.
 - Je m’en suis aussi servi dans Figma pour créer les variables et les styles, et pour décliner les wireframes, la 404 et le carrousel.
+- Je m’en suis aussi servi pour le CSS et le JavaScript (carrousel, visionneuse), toujours en me faisant expliquer chaque partie.
 - Mon rôle : j’ai choisi la vidéo et vérifié le résultat dans le navigateur. J’ai fait simplifier le code pour qu’il corresponde à mon niveau, et je me suis fait expliquer chaque étape pour comprendre ce que je rendais.
 - Ce que j’en retiens : travailler étape par étape avec l’IA, en demandant des explications plutôt que de tout faire générer d’un coup, m’aide à avoir un meilleur rapport à l’IA. Je la vois davantage comme un outil qui m’accompagne que comme quelque chose qui fait le travail à ma place.
