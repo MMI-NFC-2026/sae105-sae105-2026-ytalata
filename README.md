@@ -12,7 +12,7 @@
 
 - **Nom** : Yanis TALATA
 - **Groupe** : Gr B2
-- **URL du site** :
+- **URL du site** : https://le-de-rouge-ytalata.netlify.app
 - **URL Figma** : https://www.figma.com/design/iKydvpYYnhqSndSr2HN4GT
 
 Les quatre champs sont obligatoires. Complète l’adresse de ton site dès ta première mise en ligne.
