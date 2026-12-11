@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700&family=Newsreader:wght@600;800&display=swap">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/visionneuse.js" defer></script>
   </head>
   <body>
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -125,5 +126,16 @@
       </nav>
       <p class="pied-de-page__copyright"><small>© 2027 Le Dé Rouge — association loi 1901</small></p>
     </footer>
+    <dialog class="visionneuse" aria-label="Photo en grand">
+      <button class="visionneuse__bouton visionneuse__bouton--fermer" type="button" aria-label="Fermer la photo"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <figure class="visionneuse__figure">
+        <img class="visionneuse__image" src="img/item-1-lanterne-960.webp" width="960" height="640" alt="">
+        <figcaption class="visionneuse__legende"></figcaption>
+      </figure>
+      <div class="visionneuse__navigation">
+        <button class="visionneuse__bouton visionneuse__bouton--precedent" type="button" aria-label="Photo précédente"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <button class="visionneuse__bouton visionneuse__bouton--suivant" type="button" aria-label="Photo suivante"><svg class="icone" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 19l7-7-7-7"/></svg></button>
+      </div>
+    </dialog>
   </body>
 </html>

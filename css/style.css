@@ -1436,7 +1436,143 @@ html:has(.navigation:popover-open) {
 }
 
 
-/* ---------- 15. Le défi : typographie fine ---------- */
+/* ---------- 15. Visionneuse de photos (fiches Lanterne et Archipel) ---------- */
+
+/*
+  Le JavaScript met chaque photo de la fiche dans un bouton.
+  Le bouton ne doit rien changer à l'allure de la photo.
+*/
+.photo-agrandir {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--rayon-defaut);
+  cursor: zoom-in;
+}
+
+/*
+  La visionneuse est un <dialog> : ouverte, elle passe au-dessus
+  de la page et couvre tout l'écran, sur fond sombre.
+*/
+.visionneuse {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--espace-l);
+  color: var(--couleur-texte-inverse);
+  background-color: var(--couleur-surface-inverse);
+  border: 0;
+  /* Même fondu que le menu */
+  opacity: 0;
+  transition:
+    opacity var(--duree),
+    overlay var(--duree) allow-discrete,
+    display var(--duree) allow-discrete;
+}
+
+.visionneuse[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  opacity: 1;
+}
+
+@starting-style {
+  .visionneuse[open] {
+    opacity: 0;
+  }
+}
+
+/* Tant que la photo est ouverte, la fiche derrière ne défile plus */
+html:has(.visionneuse[open]) {
+  overflow: hidden;
+}
+
+.visionneuse :focus-visible {
+  outline-color: var(--couleur-texte-inverse-doux);
+}
+
+/* La photo prend toute la place qui reste, centrée */
+.visionneuse__figure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--espace-s);
+  min-height: 0;
+  margin: 0;
+}
+
+/* Toute la photo reste visible, sans être déformée ni recadrée */
+.visionneuse__image {
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+}
+
+.visionneuse__legende {
+  max-width: 40rem;
+  color: var(--couleur-texte-inverse-doux);
+  font-size: var(--taille-s);
+}
+
+/* En bas : « précédente » à gauche, « suivante » à droite */
+.visionneuse__navigation {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Même bouton carré que le carrousel, en version claire sur fond sombre */
+.visionneuse__bouton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  color: var(--couleur-texte-inverse);
+  background-color: var(--couleur-surface-inverse);
+  border: var(--bordure-epaisse) solid var(--couleur-texte-inverse);
+  border-radius: var(--rayon-defaut);
+  cursor: pointer;
+  transition:
+    color var(--duree),
+    background-color var(--duree);
+}
+
+.visionneuse__bouton:hover {
+  color: var(--couleur-texte-defaut);
+  background-color: var(--couleur-texte-inverse);
+}
+
+/* En haut à droite : ✕ pour refermer */
+.visionneuse__bouton--fermer {
+  align-self: flex-end;
+}
+
+/* Grand écran : plus d'air autour de la photo */
+@media (min-width: 48rem) {
+  .visionneuse {
+    padding: var(--espace-2xl);
+  }
+
+  .visionneuse__figure {
+    align-items: center;
+  }
+
+  .visionneuse__image {
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+
+/* ---------- 16. Le défi : typographie fine ---------- */
 
 /* Titres équilibrés : voir la règle h1, h2, h3, h4 dans la partie 2 */
 
@@ -1471,7 +1607,7 @@ p {
 }
 
 
-/* ---------- 16. Utilitaires ---------- */
+/* ---------- 17. Utilitaires ---------- */
 
 /* Les classes qu'on peut poser sur n'importe quel élément.
    Elles sont en dernier pour gagner à poids égal (cours, CM 10). */
